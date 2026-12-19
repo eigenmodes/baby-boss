@@ -86,42 +86,18 @@ button:active{transform:scale(.97)}
 .stack{display:grid;gap:12px}
 #now{margin-top:20px}
 
-/* live block */
-.live{border-radius:28px;padding:20px;background:var(--tone);color:var(--on)}
-.live .lab{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:600}
-.live .tm{display:block;font:700 64px/1 var(--num);font-stretch:85%;letter-spacing:-.01em;margin:12px 0 4px;font-variant-numeric:tabular-nums}
-.live .meta{font-size:14px;opacity:.75}
-.live .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.t-feed{--tone:var(--feed);--tint:var(--feed-t);--solid:var(--feed-s)}
+.t-sleep{--tone:var(--sleep);--tint:var(--sleep-t);--solid:var(--sleep-s)}
+.t-diaper{--tone:var(--diaper);--tint:var(--diaper-t);--solid:var(--diaper-s)}
+
+/* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:16px;background:var(--btn);color:var(--btn-ink);font-weight:600;font-size:16px}
 .btn.soft{background:rgba(255,255,255,.55);color:#16181d}
 .btn.ghost{background:none;color:inherit;font-weight:500;opacity:.8;padding:0 12px}
 .btn.line{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line2)}
 .btn.danger{background:none;color:var(--bad);box-shadow:inset 0 0 0 1.5px var(--line2)}
 .btn.wide{width:100%}
-:root[data-theme=night] .live{background:var(--tint);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
-:root[data-theme=night] .live .tm{color:var(--solid)}
-:root[data-theme=night] .live .btn.soft{background:var(--raised2);color:var(--ink)}
 :root[data-theme=night] .btn.soft{background:rgba(17,18,21,.25);color:#111215}
-
-/* the three blocks */
-.blocks{display:grid;grid-template-columns:1.2fr 1fr;grid-template-rows:1fr 1fr;gap:10px;margin-top:20px}
-.blk{position:relative;display:flex;flex-direction:column;align-items:flex-start;text-align:start;border-radius:26px;padding:18px;min-height:116px;background:var(--tone);color:var(--on)}
-.blk .i{position:absolute;inset-inline-end:16px;top:16px}
-.blk b{font-size:20px;font-weight:700;line-height:1.2}
-.blk small{font-size:14px;opacity:.78;margin-top:2px}
-.blk.big{grid-row:span 2;min-height:242px}
-.blk .bn{margin-top:auto;font:700 48px/1 var(--num);font-stretch:85%;font-variant-numeric:tabular-nums}
-.blk .bn+small{margin-top:4px}
-.t-feed{--tone:var(--feed);--tint:var(--feed-t);--solid:var(--feed-s)}
-.t-sleep{--tone:var(--sleep);--tint:var(--sleep-t);--solid:var(--sleep-s)}
-.t-diaper{--tone:var(--diaper);--tint:var(--diaper-t);--solid:var(--diaper-s)}
-
-/* per-baby mini status (twins) */
-.mini{display:grid;grid-template-columns:minmax(0,1.2fr) repeat(3,minmax(0,1fr));align-items:center;gap:4px 12px;padding:14px 16px;border-radius:20px;background:var(--raised);font-size:14px}
-.mini .h{color:var(--muted);font-size:12px}
-.mini .v{font:600 16px/1.3 var(--num);font-variant-numeric:tabular-nums;white-space:nowrap}
-.mini .bname{overflow:hidden}.mini .bname bdi{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-
 /* tabs */
 .tabs{margin:28px 0 16px}
 
@@ -275,21 +251,58 @@ input[type=date]{position:relative}
 .dwrap .dph{position:absolute;inset-inline-start:18px;top:32px;transform:translateY(-50%);color:var(--muted);font-size:17px;pointer-events:none}
 .dwrap:not(.blank) .dph{display:none}
 .dwrap.blank input{color:transparent}
+/* ===== layout for tired parents: compact top, fixed thumb bar ===== */
+.wrap{padding-bottom:calc(190px + env(safe-area-inset-bottom))}
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding-top:8px}
+.brand{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.wm{font:800 36px/.95 "Bricolage",sans-serif;font-stretch:78%;letter-spacing:-.01em;direction:ltr}
+.who{margin:0}
+#babySeg{margin-top:14px}
+.status{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#status{display:grid;gap:10px;margin-top:16px}
+.sc{border-radius:20px;padding:14px 12px 12px;background:var(--tint);min-height:104px;display:flex;flex-direction:column}
+.sc small{font-size:13px;color:var(--ink2);line-height:1.3}
+.sc b{font:700 30px/1.1 var(--num);font-stretch:85%;font-variant-numeric:tabular-nums;margin-top:6px}
+.sc b em{font:500 13px "Noto Hebrew",sans-serif;font-style:normal;margin-inline-start:3px;color:var(--ink2)}
+.sc span{font-size:12px;color:var(--ink2);margin-top:auto;padding-top:4px}
+.dock{position:fixed;inset-inline:0;bottom:0;z-index:15;padding:16px 12px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--bg) 72%,transparent)}
+.dock>*{max-width:560px;margin-inline:auto}
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.act{display:grid;justify-items:center;align-content:center;gap:4px;min-height:84px;border-radius:24px;background:var(--tone);color:var(--on);font-weight:700;font-size:17px;box-shadow:0 6px 18px rgba(22,24,29,.10)}
+.act .i{width:26px;height:26px}
+.act small{font:600 13px/1 var(--num);opacity:.8;min-height:13px}
+:root[data-theme=night] .act{box-shadow:none}
+.lb{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;margin-bottom:8px;padding:8px 14px 8px 8px;padding-inline-start:8px;border-radius:20px;background:var(--card);box-shadow:var(--sh-f),0 0 0 1px var(--line);text-align:start}
+.lb .ic{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--tone);color:var(--on);flex:none}
+.lb .tx{flex:1;display:grid;line-height:1.3}
+.lb .tx b{font-size:15px;font-weight:600}
+.lb .tx small{font-size:13px;color:var(--muted)}
+.lb .tm{font:700 26px var(--num);font-stretch:85%;font-variant-numeric:tabular-nums}
+/* sheets: one pattern */
+.bigtm{font:700 76px/1 var(--num);font-stretch:85%;text-align:center;font-variant-numeric:tabular-nums;margin:2px 0 6px}
+.center{text-align:center;color:var(--ink2);font-size:15px;margin:0}
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 14px}
+.side{display:grid;justify-items:center;align-content:center;gap:4px;min-height:136px;border-radius:26px;background:var(--feed-t);color:var(--ink);font-size:22px;font-weight:700}
+.side .n{font-size:24px;font-weight:600}
+.side em{font-style:normal;font-size:13px;font-weight:400;color:var(--ink2)}
+.side.on{background:var(--feed);color:var(--on)}
+.side.on em{color:var(--on);opacity:.75}
+.side.rec{box-shadow:inset 0 0 0 3px var(--feed-s)}
+.bigbtn{width:100%;min-height:64px;border-radius:20px;font-size:18px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opts .opt.tall{min-height:120px;font-size:20px}
+.opts .opt.wide{grid-column:1/-1;min-height:72px;grid-auto-flow:column;gap:10px}
+.mls2{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.mls2 button{min-height:60px;border-radius:18px;background:var(--feed-t);font:700 19px var(--num)}
+.mls2 button small{display:block;font:400 11px "Noto Hebrew";color:var(--ink2)}
 /* quick time chips */
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{min-height:44px;padding:0 14px;border-radius:14px;background:var(--raised);font:500 15px var(--num);color:var(--ink)}
 .chip.on{background:var(--btn);color:var(--btn-ink)}
 .sub{display:block;font-size:14px;font-weight:600;color:var(--ink2);margin:16px 2px 10px}
-.live .back{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid rgba(22,24,29,.12);font-size:14px}
-.live .back span{width:100%;opacity:.8}
-.live .chip{background:rgba(255,255,255,.55);color:#16181d;min-height:40px}
-:root[data-theme=night] .live .back{border-color:var(--line)}
-:root[data-theme=night] .live .chip{background:var(--raised2);color:var(--ink)}
-.addbig{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;margin-top:10px;border-radius:20px;background:var(--raised);font-weight:600;font-size:16px;color:var(--ink)}
-.addbig:hover{background:var(--raised2)}
 .chiprow{margin:-6px 0 16px}
 /* toast */
-.toast{position:fixed;inset-inline:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:30;max-width:528px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:8px;padding-inline-start:18px;border-radius:18px;background:var(--btn);color:var(--btn-ink);box-shadow:var(--sh-f);font-size:15px;transform:translateY(12px);opacity:0;pointer-events:none;transition:transform .3s var(--ease),opacity .3s var(--ease)}
+.toast{position:fixed;inset-inline:16px;bottom:calc(var(--dockh,112px) + env(safe-area-inset-bottom));z-index:30;max-width:528px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:8px;padding-inline-start:18px;border-radius:18px;background:var(--btn);color:var(--btn-ink);box-shadow:var(--sh-f);font-size:15px;transform:translateY(12px);opacity:0;pointer-events:none;transition:transform .3s var(--ease),opacity .3s var(--ease)}
 .toast.on{transform:none;opacity:1;pointer-events:auto}
 .toast span{flex:1;padding-block:8px}
 .toast button{min-height:40px;padding:0 14px;border-radius:12px;font-weight:600;color:var(--btn-ink);box-shadow:inset 0 0 0 1.5px rgba(128,128,128,.45)}
@@ -298,31 +311,26 @@ input[type=date]{position:relative}
 <body>
 <div class="wrap">
   <header class="top">
-    <h1 class="wm">Baby<br>Boss</h1>
-    <div class="tools">
-      <button class="ib" id="themeBtn" aria-label="מצב לילה"></button>
-      <button class="ib" data-a="settings" id="setBtn" aria-label="הגדרות"></button>
-    </div>
+    <div class="brand"><span class="wm" aria-label="Baby Boss">Baby Boss</span><button class="who hide" id="who" data-a="babies"></button></div>
+    <button class="ib" data-a="settings" id="setBtn" aria-label="הגדרות"></button>
   </header>
-  <button class="who hide" id="who" data-a="babies"></button>
   <div class="seg hide" id="babySeg" role="tablist" aria-label="תינוק"></div>
-
-  <div id="now" class="stack"></div>
-
-  <div class="blocks">
-    <button class="blk big t-feed" data-a="feed" id="aFeed"></button>
-    <button class="blk t-sleep" data-a="sleep" id="aSleep"></button>
-    <button class="blk t-diaper" data-a="diaper" id="aDiaper"></button>
-  </div>
-  <button class="addbig" data-a="manual" id="addBig">רישום של משהו שכבר היה</button>
-
+  <div id="status"></div>
   <div class="seg tabs" role="tablist" aria-label="תצוגה">
     <button data-a="view" data-v="day" id="vDay" class="on">היום</button>
     <button data-a="view" data-v="week" id="vWeek">השבוע</button>
   </div>
-
   <section id="day"></section>
   <section id="week" class="hide"></section>
+</div>
+
+<div class="dock">
+  <div id="liveBar"></div>
+  <nav class="thumbs" aria-label="רישום מהיר">
+    <button class="act t-feed" data-a="feed" id="aFeed"></button>
+    <button class="act t-sleep" data-a="sleep" id="aSleep"></button>
+    <button class="act t-diaper" data-a="diaper" id="aDiaper"></button>
+  </nav>
 </div>
 
 <div class="onb" id="onb" aria-hidden="true"><div class="in" id="onbBody"></div></div>
@@ -455,20 +463,18 @@ function isNight(){const t=S.settings.theme,h=new Date().getHours();return t==='
 function applyTheme(){
   const n=isNight();document.documentElement.dataset.theme=n?'night':'day';
   document.querySelector('meta[name=theme-color]').content=n?'#111215':'#ffffff';
-  $('themeBtn').innerHTML=ic(n?'sun':'moon');$('themeBtn').setAttribute('aria-label',n?'מצב יום':'מצב לילה');
 }
 
 /* ---------- render: header ---------- */
 let view='day',dayOff=0,weekOff=0;
 const sideName=s=>s==='B'?'בקבוק':s==='L'?'הנקה שמאל':'הנקה ימין';
+const sideShort=s=>s==='L'?'שמאל':s==='R'?'ימין':'בקבוק';
 const nameTag=b=>`<div class="bname"><span class="dot" style="--c:${bcol(b.id)}"></span><bdi>${esc(b.name)}</bdi></div>`;
 function renderHead(){
   $('setBtn').innerHTML=ic('sliders');
   const who=$('who'),seg=$('babySeg');
-  if(S.babies.length===1){
-    const b=S.babies[0];who.classList.remove('hide');
-    who.innerHTML=`${ic('baby','sm')}<b><bdi>${esc(b.name)}</bdi></b>${age(b)?' · '+age(b):''}`;
-  }else who.classList.add('hide');
+  if(S.babies.length===1){const b=S.babies[0];who.classList.remove('hide');who.innerHTML=`${ic('baby','sm')}<b><bdi>${esc(b.name)}</bdi></b>${age(b)?' · '+age(b):''}`}
+  else who.classList.add('hide');
   if(S.babies.length>1){
     seg.classList.remove('hide');
     seg.innerHTML=S.babies.map(b=>`<button role="tab" data-a="cur" data-v="${b.id}" class="${S.cur===b.id?'on':''}"><span class="dot" style="--c:${bcol(b.id)}"></span><bdi>${esc(b.name)}</bdi></button>`).join('')+
@@ -476,54 +482,53 @@ function renderHead(){
   }else seg.classList.add('hide');
 }
 
-/* ---------- render: now ---------- */
-function liveBlock(e,b){
-  const multi=many();
-  if(e.t==='feed')return `<div class="live t-feed"><span class="lab">${ic(e.side==='B'?'milk':'heart','sm')}${sideName(e.side)}${multi?' · <bdi>'+esc(b.name)+'</bdi>':''}</span>
-    <b class="tm" data-clock="${e.start}">${clock(Date.now()-e.start)}</b><span class="meta n">התחלה ${hm(e.start)}</span>
-    <div class="acts"><button class="btn" data-a="feedEnd" data-id="${e.id}">${ic('stop','sm')}סיום</button>${e.side!=='B'?`<button class="btn soft" data-a="feedSwitch" data-id="${e.id}">${ic('swap','sm')}החלפת צד</button>`:''}<button class="btn ghost" data-a="cancel" data-id="${e.id}">ביטול</button></div>${backChips(e,'ההאכלה התחילה בעצם לפני')}</div>`;
-  return `<div class="live t-sleep"><span class="lab">${ic('moon','sm')}בשינה${multi?' · <bdi>'+esc(b.name)+'</bdi>':''}</span>
-    <b class="tm" data-clock="${e.start}">${clock(Date.now()-e.start)}</b><span class="meta n">נרדם ב-${hm(e.start)}</span>
-    <div class="acts"><button class="btn" data-a="wake" data-id="${e.id}">${ic('sun','sm')}התעוררות</button><button class="btn ghost" data-a="cancel" data-id="${e.id}">ביטול</button></div>${backChips(e,'נרדם בעצם לפני')}</div>`;
+/* ---------- breastfeeding session: one feed, two sides ---------- */
+function fsess(bid){
+  const ss=sessions(E(bid).filter(e=>e.t==='feed')),s=ss[ss.length-1];if(!s)return null;
+  const lv=s.items.find(e=>!e.end);
+  if(!lv){if(s.items.some(e=>e.done)||Date.now()-s.end>SESSION_GAP||s.items.every(e=>e.side==='B'))return null}
+  const ms={L:0,R:0,B:0};s.items.forEach(e=>{ms[e.side]=(ms[e.side]||0)+(e.end||Date.now())-e.start});
+  const closed=s.items.filter(e=>e.end).reduce((t,e)=>t+e.end-e.start,0);
+  return{start:s.start,items:s.items,live:lv,ms,closed,total:closed+(lv?Date.now()-lv.start:0)};
 }
-const backChips=(e,label)=>`<div class="back"><span>${label}</span>${[5,10,15,30].map(m=>`<button class="chip" data-a="backdate" data-id="${e.id}" data-v="${m}">${m} דק׳</button>`).join('')}<button class="chip" data-a="edit" data-id="${e.id}">שעה אחרת</button></div>`;
 function lastOf(b){
   const ev=E(b),ses=sessions(ev.filter(e=>e.t==='feed'));
   return{feed:ses[ses.length-1],diaper:ev.filter(e=>e.t==='diaper').sort((x,y)=>y.start-x.start)[0],
     woke:ev.filter(e=>e.t==='sleep'&&e.end).sort((x,y)=>y.end-x.end)[0]};
 }
-function renderNow(){
-  const c=ctx();let h='';
-  if(!c.length){$('now').innerHTML='';renderBlocks();return}
-  c.forEach(b=>{const f=live('feed',b.id),s=live('sleep',b.id);if(f)h+=liveBlock(f,b);if(s)h+=liveBlock(s,b)});
-  if(c.length>1){
-    h+=`<div class="mini"><span></span><span class="h">האכלה</span><span class="h">ערות / שינה</span><span class="h">חיתול</span>${c.map(b=>{
-      const L=lastOf(b.id),s=live('sleep',b.id),f=live('feed',b.id);
-      return `<span class="bname" style="margin:0"><span class="dot" style="--c:${bcol(b.id)}"></span><bdi>${esc(b.name)}</bdi></span>
-      <span class="v">${f?'עכשיו':L.feed?ago(L.feed.start):'—'}</span><span class="v">${s?ago(s.start):L.woke?ago(L.woke.end):'—'}</span><span class="v">${L.diaper?ago(L.diaper.start):'—'}</span>`}).join('')}</div>`;
-  }
-  $('now').innerHTML=h;renderBlocks();
-}
-function renderBlocks(){
-  $('addBig').innerHTML=ic('plus','sm')+'רישום של משהו שכבר היה';
-  const c=ctx(),m=c.length>1,b=c[0];
-  if(!b){
-    $('aFeed').innerHTML=`${ic('milk')}<b>האכלה</b><small>הנקה או בקבוק</small>`;
-    $('aSleep').innerHTML=`${ic('moon')}<b>שינה</b><small>טיימר</small>`;
-    $('aDiaper').innerHTML=`${ic('diaper')}<b>חיתול</b><small>רטוב או קקי</small>`;return;
-  }
-  const L=lastOf(b.id),f=live('feed',b.id),s=live('sleep',b.id),ns=nextSideName(b.id);
-  if(m)$('aFeed').innerHTML=`${ic('milk')}<b>האכלה</b><small>לכל תינוק בנפרד</small><span class="bn">${c.filter(x=>live('feed',x.id)).length||''}</span><small>${c.some(x=>live('feed',x.id))?'בהאכלה עכשיו':'הנקה או בקבוק'}</small>`;
-  else if(f)$('aFeed').innerHTML=`${ic('milk')}<b>האכלה</b><small>${sideName(f.side)}</small><span class="bn" data-clock="${f.start}">${clock(Date.now()-f.start)}</span><small>בהאכלה עכשיו</small>`;
-  else if(L.feed)$('aFeed').innerHTML=`${ic('milk')}<b>האכלה</b><small>${ns?'הבא: '+ns:'הנקה או בקבוק'}</small><span class="bn">${agoN(L.feed.start)}</span><small>${agoU(L.feed.start)} מההאכלה האחרונה</small>`;
-  else $('aFeed').innerHTML=`${ic('milk')}<b>האכלה</b><small>הנקה או בקבוק</small><span class="bn">—</span><small>עוד לא נרשמה האכלה</small>`;
-  const allSleep=c.every(x=>live('sleep',x.id));
-  if(m)$('aSleep').innerHTML=`${ic('moon')}<b>שינה</b><small>לכל תינוק בנפרד</small>`;
-  else $('aSleep').innerHTML=s?`${ic('sun')}<b>התעוררות</b><small>ישן ${ago(s.start)}</small>`:`${ic('moon')}<b>נרדם</b><small>${L.woke?'ער '+ago(L.woke.end):'מתחיל טיימר'}</small>`;
-  $('aDiaper').innerHTML=`${ic('diaper')}<b>חיתול</b><small>${!m&&L.diaper?'לפני '+ago(L.diaper.start):'רטוב או קקי'}</small>`;
-  $('aSleep').setAttribute('aria-label',allSleep&&!m?'התעוררות':'שינה');
-}
+const tick=(base,start)=>`data-base="${base}" data-clock="${start}"`;
 
+/* ---------- render: status, live bar, thumb bar ---------- */
+function agoV(ts){const m=Math.floor((Date.now()-ts)/MIN);if(m<1)return 'עכשיו';return m<60?m+'<em>דק׳</em>':Math.floor(m/60)+':'+pad(m%60)+'<em>שע׳</em>'}
+function statusOf(b){
+  const L=lastOf(b.id),fs=fsess(b.id),s=live('sleep',b.id),ns=nextSideName(b.id);
+  const cell=(tone,lab,val,sub)=>`<div class="sc ${tone}"><small>${lab}</small><b>${val}</b><span>${sub||'&nbsp;'}</span></div>`;
+  return `<div class="status">${
+    cell('t-feed',fs?'בהאכלה':'האכלה אחרונה',fs?(fs.live?sideShort(fs.live.side):'—'):(L.feed?agoV(L.feed.start):'—'),fs?(fs.live?'':'מושהה'):(L.feed?(ns?'הצד הבא: '+ns:'ב-'+hm(L.feed.start)):'עוד לא נרשם'))+
+    cell('t-sleep',s?'ישן כבר':'ער כבר',s?agoV(s.start):(L.woke?agoV(L.woke.end):'—'),s?'מ-'+hm(s.start):(L.woke?'מ-'+hm(L.woke.end):''))+
+    cell('t-diaper','חיתול אחרון',L.diaper?agoV(L.diaper.start):'—',L.diaper?'ב-'+hm(L.diaper.start):'')}</div>`;
+}
+function renderStatus(){
+  const c=ctx();
+  $('status').innerHTML=!c.length?'':c.map(b=>(c.length>1?nameTag(b):'')+statusOf(b)).join('');
+}
+function dockH(){const d=document.querySelector('.dock');if(d)document.documentElement.style.setProperty('--dockh',(d.offsetHeight+4)+'px')}
+function renderLive(){
+  const c=ctx();let h='';
+  c.forEach(b=>{
+    const fs=fsess(b.id),s=live('sleep',b.id),nm=c.length>1?' · '+esc(b.name):'';
+    if(fs)h+=`<button class="lb t-feed" data-a="openFeed" data-b="${b.id}"><span class="ic">${ic(fs.live&&fs.live.side==='B'?'milk':'heart')}</span><span class="tx"><b>${fs.live?sideName(fs.live.side):'האכלה מושהית'}${nm}</b><small>${fs.live?'נגיעה לסיום או להחלפת צד':'נגיעה להמשך או לסיום'}</small></span><span class="tm"${fs.live?' '+tick(fs.closed,fs.live.start):''}>${clock(fs.total)}</span></button>`;
+    if(s)h+=`<button class="lb t-sleep" data-a="openSleep" data-b="${b.id}"><span class="ic">${ic('moon')}</span><span class="tx"><b>ישן${nm}</b><small>נרדם ב-${hm(s.start)} · נגיעה להתעוררות</small></span><span class="tm" ${tick(0,s.start)}>${clock(Date.now()-s.start)}</span></button>`;
+  });
+  $('liveBar').innerHTML=h;
+}
+function renderBar(){
+  const c=ctx(),one=c.length===1?c[0]:null;
+  const sleeping=one&&live('sleep',one.id),feeding=one&&fsess(one.id);
+  $('aFeed').innerHTML=`${ic('milk')}<span>האכלה</span><small>${feeding?'עכשיו':''}</small>`;
+  $('aSleep').innerHTML=`${ic(sleeping?'sun':'moon')}<span>${sleeping?'התעורר':'שינה'}</span><small>${sleeping?'ישן '+hmm(Date.now()-sleeping.start):''}</small>`;
+  $('aDiaper').innerHTML=`${ic('diaper')}<span>חיתול</span><small></small>`;
+}
 /* ---------- render: strip ---------- */
 function strip(a,b,bid,sm){
   const L=b-a,p=t=>((t-a)/L*100).toFixed(2);let h='';
@@ -542,7 +547,7 @@ const LEGEND='<div class="legend"><span><i style="--c:var(--sleep-s)"></i>שינ
 
 /* ---------- render: day ---------- */
 function desc(e){
-  if(e.t==='feed')return{tone:'t-feed',i:e.side==='B'?'milk':'heart',n:sideName(e.side),m:e.end?dur(e.end-e.start):'עכשיו',s:e.ml?e.ml+' מ״ל':''};
+  if(e.t==='feed')return{tone:'t-feed',i:e.side==='B'?'milk':'heart',n:sideName(e.side),m:e.side==='B'&&e.ml&&e.end===e.start?e.ml+' מ״ל':(e.end?dur(e.end-e.start):'עכשיו'),s:e.ml&&!(e.side==='B'&&e.end===e.start)?e.ml+' מ״ל':''};
   if(e.t==='sleep')return{tone:'t-sleep',i:'moon',n:'שינה',m:e.end?dur(e.end-e.start):'עכשיו',s:e.end?'עד '+hm(e.end):''};
   return{tone:'t-diaper',i:e.k==='wet'?'drop':e.k==='dirty'?'blob':'both',n:{wet:'חיתול רטוב',dirty:'חיתול עם קקי',both:'רטוב וקקי'}[e.k]||'חיתול',m:'',s:''};
 }
@@ -615,7 +620,7 @@ function renderWeek(){
 }
 
 function render(){
-  applyTheme();renderHead();renderNow();
+  applyTheme();renderHead();renderStatus();renderLive();renderBar();dockH();
   $('vDay').classList.toggle('on',view==='day');$('vWeek').classList.toggle('on',view==='week');
   $('day').classList.toggle('hide',view!=='day');$('week').classList.toggle('hide',view!=='week');
   if(view==='day')renderDay();else renderWeek();
@@ -636,63 +641,104 @@ $('toastU').onclick=()=>{if(undoFn)undoFn();undoFn=null;$('toast').classList.rem
 /* ---------- actions ---------- */
 function needBaby(){if(!S.babies.length){onboarding();return true}return false}
 const who=bid=>many()?baby(bid).name+': ':'';
-function startFeed(bid,side){
-  const before=snap(),now=Date.now();const l=live('feed',bid);if(l){l.end=now;put(l)}
-  const sl=live('sleep',bid);if(sl){sl.end=now;put(sl)}
-  put({id:uid(),b:bid,t:'feed',start:now,side});
-  commit(who(bid)+sideName(side)+' התחילה'+(sl?' · השינה הסתיימה':''),before);
+let pick=null,repaint=null,whenAgo=0;
+const curB=()=>{const c=ctx();return c.length>1?(pick&&pick!=='both'&&c.some(b=>b.id===pick)?pick:c[0].id):c[0].id};
+function pickSeg(both){
+  const c=ctx();if(c.length<2)return '';
+  const cur=pick==='both'&&both?'both':curB();
+  return `<div class="seg" style="margin-bottom:16px">${c.map(b=>`<button data-a="pick" data-v="${b.id}" class="${cur===b.id?'on':''}"><span class="dot" style="--c:${bcol(b.id)}"></span><bdi>${esc(b.name)}</bdi></button>`).join('')}${both?`<button data-a="pick" data-v="both" class="${cur==='both'?'on':''}">שניהם</button>`:''}</div>`;
 }
-function startSleep(bid,agoMin=0){
-  const before=snap(),now=Date.now()-agoMin*MIN;
-  const f=live('feed',bid);if(f){f.end=now;put(f)}
-  put({id:uid(),b:bid,t:'sleep',start:now});
-  commit(who(bid)+'לילה טוב, השינה התחילה'+(f?' · ההאכלה הסתיימה':''),before);
-}
-function wake(id){
-  const e=S.events.find(x=>x.id===id);if(!e)return;const before=snap();
-  e.end=Date.now();put(e);commit('בוקר טוב, ישן '+dur(e.end-e.start),before);
-}
-function logDiaper(bid,k){
-  const before=snap();put({id:uid(),b:bid,t:'diaper',start:Date.now()-diaperAgo*MIN,k});
-  commit(who(bid)+({wet:'חיתול רטוב',dirty:'חיתול עם קקי',both:'רטוב וקקי'}[k])+' נרשם',before);
-}
+const WHEN=[[0,'עכשיו'],[10,'לפני 10 דק׳'],[30,'לפני חצי שעה'],[60,'לפני שעה']];
+const whenChips=()=>`<span class="sub" style="margin-top:0">מתי</span><div class="chips chiprow" id="when">${WHEN.map(([m,l])=>`<button class="chip${m===whenAgo?' on':''}" data-a="when" data-v="${m}">${l}</button>`).join('')}</div>`;
+const nmTitle=(t,b)=>t+(many()?' · '+esc(baby(b).name):'');
+
+/* feeding */
 function feedSheet(){
-  const c=ctx();let h=shHead('האכלה','בחירה מתחילה טיימר');
-  c.forEach(b=>{
-    const side=lastSide(b.id),rec=side?(side==='L'?'R':'L'):null;
-    h+=`<div class="grp">${c.length>1?nameTag(b):''}<div class="opts t-feed">
-      <button class="opt${rec==='R'?' rec':''}" data-a="startFeed" data-b="${b.id}" data-v="R">${ic('heart')}<span>ימין</span><small>${rec==='R'?'מומלץ הפעם':'הנקה'}</small></button>
-      <button class="opt${rec==='L'?' rec':''}" data-a="startFeed" data-b="${b.id}" data-v="L">${ic('heart')}<span>שמאל</span><small>${rec==='L'?'מומלץ הפעם':'הנקה'}</small></button>
-      <button class="opt" data-a="startFeed" data-b="${b.id}" data-v="B">${ic('milk')}<span>בקבוק</span><small>מ״ל בסוף</small></button></div></div>`;
-  });
-  sheet('feed',h+`<p class="note" style="margin:-4px 2px 12px">שכחתם ללחוץ בזמן? מתחילים, ובטיימר בוחרים מתי זה התחיל באמת</p><button class="btn line wide" data-a="manual" data-t="feed">${ic('plus','sm')}רישום האכלה שכבר הייתה</button>`);
+  repaint=feedSheet;const b=curB(),fs=fsess(b);if(fs)return sessionSheet(b);
+  const side=lastSide(b),rec=side?(side==='L'?'R':'L'):null;
+  sheet('feed',shHead('האכלה')+pickSeg()+`<div class="opts two t-feed">
+    <button class="opt tall${rec==='R'?' rec':''}" data-a="side" data-b="${b}" data-v="R">${ic('heart')}<span>ימין</span><small>${rec==='R'?'הצד הבא':'הנקה'}</small></button>
+    <button class="opt tall${rec==='L'?' rec':''}" data-a="side" data-b="${b}" data-v="L">${ic('heart')}<span>שמאל</span><small>${rec==='L'?'הצד הבא':'הנקה'}</small></button>
+    <button class="opt wide" data-a="bottle" data-b="${b}">${ic('milk')}<span>בקבוק</span></button></div>
+    <button class="btn line wide" data-a="manual" data-t="feed" style="margin-top:16px">${ic('plus','sm')}האכלה שכבר הייתה</button>`);
 }
-let diaperAgo=0;
-function diaperSheet(){
-  const c=ctx();let h=shHead('חיתול',c.length>1?'אפשר לרשום לשניהם לפני סגירה':'');
-  h+=`<span class="sub" style="margin-top:0">מתי</span><div class="chips chiprow" id="dAgo">${[[0,'עכשיו'],[10,'לפני 10 דק׳'],[30,'לפני חצי שעה'],[60,'לפני שעה']].map(([m,l])=>`<button class="chip${m===diaperAgo?' on':''}" data-a="dAgo" data-v="${m}">${l}</button>`).join('')}</div>`;
-  c.forEach(b=>{h+=`<div class="grp">${c.length>1?nameTag(b):''}<div class="opts t-diaper">
-    <button class="opt" data-a="logDiaper" data-b="${b.id}" data-v="wet">${ic('drop')}<span>רטוב</span></button>
-    <button class="opt" data-a="logDiaper" data-b="${b.id}" data-v="dirty">${ic('blob')}<span>קקי</span></button>
-    <button class="opt" data-a="logDiaper" data-b="${b.id}" data-v="both">${ic('both')}<span>שניהם</span></button></div></div>`});
-  sheet('diaper',h+`<button class="btn line wide" data-a="manual" data-t="diaper">${ic('plus','sm')}רישום בשעה אחרת</button>`);
+function sessionSheet(b){
+  repaint=()=>sessionSheet(b);const fs=fsess(b);if(!fs){closeSheet();return}
+  const lv=fs.live,one=fs.items.length===1&&lv;
+  const sideBtn=sd=>{const on=lv&&lv.side===sd,base=fs.items.filter(e=>e.side===sd&&e.end).reduce((t,e)=>t+e.end-e.start,0);
+    return `<button class="side${on?' on':''}" data-a="side" data-b="${b}" data-v="${sd}">${sd==='R'?'ימין':'שמאל'}<span class="n"${on?' '+tick(base,lv.start):''}>${clock(base+(on?Date.now()-lv.start:0))}</span><em>${on?'נגיעה להשהיה':'נגיעה להתחלה'}</em></button>`};
+  sheet('session',shHead(nmTitle('הנקה',b))+`<div class="bigtm"${lv?' '+tick(fs.closed,lv.start):''}>${clock(fs.total)}</div>
+    <p class="center">${lv?'עכשיו '+sideShort(lv.side):'מושהה. בוחרים צד כדי להמשיך'}</p>
+    <div class="sides">${sideBtn('R')}${sideBtn('L')}</div>
+    <button class="btn bigbtn" data-a="feedDone" data-b="${b}">${ic('check','sm')}סיום האכלה</button>
+    ${one?`<span class="sub">התחיל בעצם לפני</span><div class="chips">${[5,10,15,20].map(m=>`<button class="chip" data-a="feedBack" data-b="${b}" data-v="${m}">${m} דק׳</button>`).join('')}</div>`:''}
+    <button class="btn ghost wide" data-a="feedCancel" data-b="${b}" style="margin-top:12px">ביטול ההאכלה</button>`);
 }
-function sleepSheet(){
-  const c=ctx();let h=shHead('שינה');
-  c.forEach(b=>{const s=live('sleep',b.id);h+=`<div class="grp">${c.length>1?nameTag(b):''}<div class="opts t-sleep" style="grid-template-columns:1fr">
-    ${s?`<button class="opt rec" data-a="wake" data-id="${s.id}">${ic('sun')}<span>התעורר עכשיו</span><small>ישן ${ago(s.start)}</small></button>`:`<button class="opt rec" data-a="startSleep" data-b="${b.id}">${ic('moon')}<span>נרדם עכשיו</span><small>מתחיל טיימר</small></button>`}</div>
-    <span class="sub">${s?'התעורר לפני':'נרדם לפני'}</span><div class="chips">${(s?[5,10,15,30,60]:[5,10,20,30,60]).map(m=>`<button class="chip" data-a="${s?'wakeAgo':'sleepAgo'}" data-${s?'id':'b'}="${s?s.id:b.id}" data-v="${m}">${m<60?m+' דק׳':'שעה'}</button>`).join('')}</div></div>`});
-  sheet('sleep',h+`<button class="btn line wide" data-a="manual" data-t="sleep" style="margin-top:4px">${ic('plus','sm')}שינה שכבר נגמרה</button>`);
+function side(bid,sd){
+  const before=snap(),now=Date.now(),fs=fsess(bid),lv=fs&&fs.live;
+  if(lv&&lv.side===sd){lv.end=now;put(lv);save();render();return}
+  if(lv){lv.end=now;put(lv)}
+  const sl=live('sleep',bid);if(sl){sl.end=now;put(sl)}
+  put({id:uid(),b:bid,t:'feed',start:now,side:sd});
+  commit(sl?'השינה הסתיימה, ההאכלה התחילה':null,before);
 }
-let mlFor=null;
-function mlSheet(e){
-  mlFor=e.id;
-  sheet('ml',shHead('כמה אכל','בקבוק של '+dur(e.end-e.start))+
-    `<div class="mls">${[30,60,90,120,150,180,210,240].map(v=>`<button data-a="mlSet" data-v="${v}">${v}</button>`).join('')}</div>
-    <label class="field"><span>כמות אחרת במ״ל</span><input type="number" inputmode="numeric" id="mlIn" min="0" max="500" value="${e.ml||''}"></label>
-    <div class="brow"><button class="btn" data-a="mlSave">שמירה</button><button class="btn line" data-a="close">דילוג</button></div>`);
+function feedDone(bid){
+  const fs=fsess(bid);if(!fs)return;const before=snap(),now=Date.now();
+  fs.items.forEach(e=>{if(!e.end)e.end=now;e.done=1;put(e)});
+  const parts=['R','L'].filter(k=>fs.ms[k]>30000).map(k=>sideShort(k)+' '+dur(fs.ms[k]));
+  closeSheet();commit(who(bid)+'האכלה של '+dur(now-fs.start)+(parts.length?' · '+parts.join(', '):''),before);
+}
+function bottleSheet(b){
+  repaint=()=>bottleSheet(curB());
+  sheet('bottle',shHead('בקבוק','נגיעה בכמות שומרת')+pickSeg()+whenChips()+`<span class="sub">כמה אכל</span>
+    <div class="mls2">${[30,60,90,120,150,180,210,240].map(v=>`<button data-a="bottleMl" data-b="${b}" data-v="${v}">${v}<small>מ״ל</small></button>`).join('')}</div>
+    <div class="row2" style="margin-top:16px"><label class="field"><span>כמות אחרת</span><input type="number" inputmode="numeric" id="mlIn" min="1" max="500"></label></div>
+    <button class="btn line wide" data-a="bottleSave" data-b="${b}">שמירה</button>`);
+}
+function logBottle(bid,ml){
+  const before=snap(),st=Date.now()-whenAgo*MIN;
+  const sl=live('sleep',bid);if(sl&&!whenAgo){sl.end=st;put(sl)}
+  put({id:uid(),b:bid,t:'feed',side:'B',start:st,end:st,ml,done:1});
+  closeSheet();commit(who(bid)+'בקבוק '+ml+' מ״ל'+(whenAgo?' · ב-'+hm(st):''),before);
 }
 
+/* sleep */
+function sleepSheet(){
+  repaint=sleepSheet;const b=curB(),s=live('sleep',b);
+  if(s)return sheet('sleep',shHead(nmTitle('שינה',b))+pickSeg()+`<div class="bigtm" ${tick(0,s.start)}>${clock(Date.now()-s.start)}</div><p class="center">נרדם ב-${hm(s.start)}</p>
+    <button class="btn bigbtn" data-a="wake" data-id="${s.id}" style="margin-top:20px">${ic('sun','sm')}התעורר עכשיו</button>
+    <span class="sub">התעורר לפני</span><div class="chips">${[5,10,15,30,60].map(m=>`<button class="chip" data-a="wakeAgo" data-id="${s.id}" data-v="${m}">${m<60?m+' דק׳':'שעה'}</button>`).join('')}</div>
+    <span class="sub">נרדם בעצם לפני</span><div class="chips">${[10,20,30,60].map(m=>`<button class="chip" data-a="sleepBack" data-id="${s.id}" data-v="${m}">${m<60?m+' דק׳':'שעה'}</button>`).join('')}</div>
+    <button class="btn ghost wide" data-a="cancel" data-id="${s.id}" style="margin-top:12px">ביטול השינה</button>`);
+  sheet('sleep',shHead(nmTitle('שינה',b))+pickSeg()+`<div class="opts t-sleep" style="grid-template-columns:1fr"><button class="opt tall rec" data-a="startSleep" data-b="${b}">${ic('moon')}<span>נרדם עכשיו</span></button></div>
+    <span class="sub">נרדם לפני</span><div class="chips">${[5,10,20,30,60].map(m=>`<button class="chip" data-a="sleepAgo" data-b="${b}" data-v="${m}">${m<60?m+' דק׳':'שעה'}</button>`).join('')}</div>
+    <button class="btn line wide" data-a="manual" data-t="sleep" style="margin-top:20px">${ic('plus','sm')}שינה שכבר נגמרה</button>`);
+}
+function startSleep(bid,agoMin=0){
+  const before=snap(),st=Date.now()-agoMin*MIN;
+  const fs=fsess(bid);if(fs){fs.items.forEach(e=>{if(!e.end)e.end=st>e.start?st:Date.now();e.done=1;put(e)})}
+  put({id:uid(),b:bid,t:'sleep',start:st});
+  closeSheet();commit(who(bid)+'לילה טוב'+(agoMin?', נרדם ב-'+hm(st):''),before);
+}
+function wake(id,agoMin=0){
+  const e=S.events.find(x=>x.id===id);if(!e)return;const end=Date.now()-agoMin*MIN;
+  if(end<=e.start){toast('זה לפני שהוא נרדם');return}
+  const before=snap();e.end=end;put(e);closeSheet();commit(who(e.b)+'בוקר טוב, ישן '+dur(end-e.start),before);
+}
+
+/* diaper */
+function diaperSheet(){
+  repaint=diaperSheet;const b=pick==='both'&&many()?'both':curB();
+  sheet('diaper',shHead('חיתול','נגיעה בסוג שומרת')+pickSeg(true)+whenChips()+`<div class="opts t-diaper">
+    <button class="opt tall" data-a="logDiaper" data-b="${b}" data-v="wet">${ic('drop')}<span>רטוב</span></button>
+    <button class="opt tall" data-a="logDiaper" data-b="${b}" data-v="dirty">${ic('blob')}<span>קקי</span></button>
+    <button class="opt tall" data-a="logDiaper" data-b="${b}" data-v="both">${ic('both')}<span>שניהם</span></button></div>`);
+}
+function logDiaper(bid,k){
+  const before=snap(),st=Date.now()-whenAgo*MIN,ids=bid==='both'?ctx().map(b=>b.id):[bid];
+  ids.forEach(id=>put({id:uid(),b:id,t:'diaper',start:st,k}));
+  closeSheet();commit((bid==='both'?'לשניהם: ':who(bid))+({wet:'חיתול רטוב',dirty:'חיתול עם קקי',both:'רטוב וקקי'}[k])+' נרשם',before);
+}
 /* ---------- edit ---------- */
 let ed=null,edNew=false;
 function editSheet(e,isNew){
@@ -853,49 +899,55 @@ async function shareDay(){
 
 /* ---------- events ---------- */
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(sheetKind)closeSheet();else if($('onb').classList.contains('on')&&S.babies.length)closeOnb()}});
-$('themeBtn').addEventListener('click',()=>{S.settings.theme=isNight()?'day':'night';save();render()});
 document.addEventListener('click',ev=>{
   const t=ev.target.closest('[data-a]');if(!t)return;
   const a=t.dataset.a,v=t.dataset.v,id=t.dataset.id,bid=t.dataset.b;
   const E1=()=>S.events.find(x=>x.id===id);
   switch(a){
     case 'close':closeSheet();break;
-    case 'cur':S.cur=v;save();render();break;
+    case 'cur':S.cur=v;pick=null;save();render();break;
     case 'view':view=v;render();break;
     case 'dprev':dayOff--;renderDay();break;
     case 'dnext':if(dayOff<0){dayOff++;renderDay()}break;
     case 'wprev':weekOff--;renderWeek();break;
     case 'wnext':if(weekOff<0){weekOff++;renderWeek()}break;
     case 'gotoDay':dayOff=+v;view='day';render();scrollTo({top:$('day').offsetTop-16});break;
-    case 'feed':if(!needBaby())feedSheet();break;
-    case 'startFeed':closeSheet();startFeed(bid,v);break;
+    case 'pick':pick=v;if(repaint)repaint();break;
+    case 'when':whenAgo=+v;document.querySelectorAll('#when .chip').forEach(x=>x.classList.toggle('on',x.dataset.v===v));break;
+    /* feeding */
+    case 'feed':if(!needBaby()){whenAgo=0;feedSheet()}break;
+    case 'openFeed':pick=bid;feedSheet();break;
+    case 'side':side(bid,v);sessionSheet(bid);break;
+    case 'feedDone':feedDone(bid);break;
+    case 'feedCancel':{const fs=fsess(bid);if(!fs)break;const before=snap();fs.items.forEach(e=>{e.x=1;put(e)});closeSheet();commit('ההאכלה בוטלה',before);break}
+    case 'feedBack':{const fs=fsess(bid);if(!fs||!fs.live)break;const before=snap();fs.live.start=Date.now()-(+v)*MIN;put(fs.live);commit('ההאכלה התחילה ב-'+hm(fs.live.start),before);sessionSheet(bid);break}
+    case 'bottle':whenAgo=0;bottleSheet(bid);break;
+    case 'bottleMl':logBottle(bid,+v);break;
+    case 'bottleSave':{const ml=+($('mlIn').value||0);if(ml>0)logBottle(bid,Math.min(500,ml));else toast('חסרה כמות');break}
+    /* sleep */
     case 'sleep':if(!needBaby())sleepSheet();break;
-    case 'startSleep':startSleep(bid);if(sheetKind==='sleep'){many()?sleepSheet():closeSheet()}break;
-    case 'wake':wake(id);if(sheetKind==='sleep'){many()?sleepSheet():closeSheet()}break;
-    case 'diaper':if(!needBaby()){diaperAgo=0;diaperSheet()}break;
-    case 'logDiaper':logDiaper(bid,v);if(many())t.classList.add('done');else closeSheet();break;
-    case 'feedEnd':{const e=E1();if(!e)break;const before=snap();e.end=Date.now();put(e);commit('האכלה של '+dur(e.end-e.start),before);if(e.side==='B')mlSheet(e);break}
-    case 'feedSwitch':{const e=E1();if(!e)break;const before=snap(),now=Date.now();e.end=now;put(e);put({id:uid(),b:e.b,t:'feed',start:now,side:e.side==='L'?'R':'L'});commit('עברנו ל'+sideName(e.side==='L'?'R':'L'),before);break}
-    case 'cancel':{const e=E1();if(!e)break;const before=snap();e.x=1;put(e);commit('בוטל',before);break}
-    case 'mlSet':case 'mlSave':{const e=S.events.find(x=>x.id===mlFor);if(!e)break;const val=a==='mlSet'?+v:+($('mlIn').value||0);
-      const before=snap();if(val>0)e.ml=Math.min(500,val);else delete e.ml;put(e);closeSheet();commit(val>0?val+' מ״ל נשמרו':'',before);break}
+    case 'openSleep':pick=bid;sleepSheet();break;
+    case 'startSleep':startSleep(bid);break;
+    case 'sleepAgo':startSleep(bid,+v);break;
+    case 'wake':wake(id);break;
+    case 'wakeAgo':wake(id,+v);break;
+    case 'sleepBack':{const e=E1();if(!e)break;const before=snap();e.start=Date.now()-(+v)*MIN;put(e);commit('נרדם ב-'+hm(e.start),before);sleepSheet();break}
+    case 'cancel':{const e=E1();if(!e)break;const before=snap();e.x=1;put(e);closeSheet();commit('בוטל',before);break}
+    /* diaper */
+    case 'diaper':if(!needBaby()){whenAgo=0;diaperSheet()}break;
+    case 'logDiaper':logDiaper(bid,v);break;
+    /* edit */
     case 'manual':if(needBaby())break;editSheet(newEvent(t.dataset.t||'feed'),true);break;
     case 'edit':{const e=E1();if(e)editSheet(e,false);break}
     case 'edT':readEd();{const n=newEvent(v);n.id=ed.id;n.b=ed.b;if(v==='diaper')n.start=ed.start;else if(ed.t!=='diaper'){n.start=ed.start;n.end=ed.end}ed=n}edFields();break;
     case 'edAgo':{readEd();const now=Date.now(),d=ed.end?ed.end-ed.start:null;ed.start=now-(+v)*MIN;if(d!=null)ed.end=Math.min(now,ed.start+d);edFields();break}
     case 'edDur':{readEd();const now=Date.now(),m=+v;if(!m){ed.end=null}else{ed.end=ed.start+m*MIN;if(ed.end>now){ed.end=now;ed.start=now-m*MIN}}edFields();break}
-    case 'backdate':{const e=E1();if(!e)break;const before=snap(),st=Date.now()-(+v)*MIN;
-      const prev=E(e.b).filter(x=>x.id!==e.id&&x.t===e.t&&x.end&&x.end>st&&x.start<st)[0];
-      e.start=prev?prev.end:st;put(e);commit((e.t==='feed'?'ההאכלה התחילה ב-':'נרדם ב-')+hm(e.start),before);break}
-    case 'sleepAgo':startSleep(bid,+v);if(many())sleepSheet();else closeSheet();break;
-    case 'wakeAgo':{const e=E1();if(!e)break;const end=Date.now()-(+v)*MIN;if(end<=e.start){toast('זה לפני שהוא נרדם');break}
-      const before=snap();e.end=end;put(e);closeSheet();commit('התעורר ב-'+hm(end)+', ישן '+dur(end-e.start),before);break}
-    case 'dAgo':diaperAgo=+v;document.querySelectorAll('#dAgo .chip').forEach(x=>x.classList.toggle('on',x.dataset.v===v));break;
     case 'edB':readEd();ed.b=v;edFields();break;
     case 'edSide':readEd();ed.side=v;edFields();break;
     case 'edK':readEd();ed.k=v;edFields();break;
     case 'edSave':edSave();break;
     case 'edDel':{const e=S.events.find(x=>x.id===ed.id);if(!e)break;const before=snap();e.x=1;put(e);closeSheet();commit('נמחק',before);break}
+    /* settings */
     case 'settings':if(!S.babies.length)onboarding();else settingsSheet();break;
     case 'babies':closeSheet();onboarding();break;
     case 'twins':readOnb();draft.twins=!draft.twins;paintOnb(!S.babies.length);if(draft.twins)setTimeout(()=>$('nm1')&&!$('nm1').value&&$('nm1').focus(),50);break;
@@ -910,11 +962,12 @@ document.addEventListener('click',ev=>{
       if(confirm(`למחוק ${n} רישומים? מומלץ לגבות קודם. אי אפשר לבטל את זה`)){S.events=[];save();closeSheet();render();toast('כל הרישומים נמחקו')}break}
   }
 });
+
 ['input','change'].forEach(t=>document.addEventListener(t,e=>{if(e.target.id==='bd')e.target.parentNode.classList.toggle('blank',!e.target.value)}));
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('#onbBody input')){e.preventDefault();onbSave()}});
 
 /* ---------- clock ---------- */
-setInterval(()=>{document.querySelectorAll('[data-clock]').forEach(el=>{el.textContent=clock(Date.now()-(+el.dataset.clock))})},1000);
+setInterval(()=>{document.querySelectorAll('[data-clock]').forEach(el=>{el.textContent=clock((+el.dataset.base||0)+Date.now()-(+el.dataset.clock))})},1000);
 setInterval(()=>{if(sheetKind!=='edit'&&!$('onb').classList.contains('on'))render()},30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('onb').classList.contains('on')){S=load();render()}});
 window.addEventListener('storage',e=>{if(e.key===KEY){S=load();render()}});
