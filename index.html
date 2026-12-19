@@ -295,6 +295,9 @@ input[type=date]{position:relative}
 .mls2{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .mls2 button{min-height:60px;border-radius:18px;background:var(--feed-t);font:700 19px var(--num)}
 .mls2 button small{display:block;font:400 11px "Noto Hebrew";color:var(--ink2)}
+.ib{position:relative}
+.sdot{position:absolute;top:9px;inset-inline-end:9px;width:9px;height:9px;border-radius:50%;background:transparent;box-shadow:0 0 0 2px var(--raised)}
+.syncbox{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 14px;border-radius:16px;background:var(--raised);margin-bottom:10px;font-size:15px}
 /* quick time chips */
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{min-height:44px;padding:0 14px;border-radius:14px;background:var(--raised);font:500 15px var(--num);color:var(--ink)}
@@ -400,13 +403,15 @@ function load(){
   d.babies=Array.isArray(d.babies)?d.babies:[];
   d.events=Array.isArray(d.events)?d.events:[];
   d.settings=Object.assign({theme:'auto'},d.settings);
+  d.sync=d.sync&&d.sync.fid?d.sync:null;
   fixCur(d);return d;
 }
 function fixCur(d){
   if(d.cur==='all'&&d.babies.length>1)return;
   if(!d.babies.some(b=>b.id===d.cur))d.cur=d.babies[0]?d.babies[0].id:null;
 }
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){toast('השמירה נכשלה. כדאי לגבות ולפנות מקום בדפדפן');return false}}
+function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){toast('השמירה נכשלה. כדאי לגבות ולפנות מקום בדפדפן');return false}}
+function save(){const ok=saveLocal();if(S.sync&&S.sync.fid)schedulePush();return ok}
 const baby=id=>S.babies.find(b=>b.id===id);
 const bcol=id=>{const i=S.babies.findIndex(b=>b.id===id);return BCOL[(i<0?0:i)%BCOL.length]};
 const ctx=()=>S.cur==='all'?S.babies:S.babies.filter(b=>b.id===S.cur);
@@ -471,7 +476,7 @@ const sideName=s=>s==='B'?'בקבוק':s==='L'?'הנקה שמאל':'הנקה י�
 const sideShort=s=>s==='L'?'שמאל':s==='R'?'ימין':'בקבוק';
 const nameTag=b=>`<div class="bname"><span class="dot" style="--c:${bcol(b.id)}"></span><bdi>${esc(b.name)}</bdi></div>`;
 function renderHead(){
-  $('setBtn').innerHTML=ic('sliders');
+  $('setBtn').innerHTML=ic('sliders')+'<span class="sdot" id="sdot"></span>';setSync(syncSt,syncErr);
   const who=$('who'),seg=$('babySeg');
   if(S.babies.length===1){const b=S.babies[0];who.classList.remove('hide');who.innerHTML=`${ic('baby','sm')}<b><bdi>${esc(b.name)}</bdi></b>${age(b)?' · '+age(b):''}`}
   else who.classList.add('hide');
@@ -817,7 +822,7 @@ function paintOnb(first){
     <p class="err" id="onbErr" role="alert"></p>
     <div class="spacer"></div>
     <button class="go" data-a="onbSave"><span>${first?'מתחילים':'שמירה'}</span>${ic('go')}</button>
-    <p class="priv">הנתונים נשמרים רק בטלפון הזה</p>`;
+    <p class="priv">הנתונים נשמרים בטלפון הזה</p>${first?`<button class="btn ghost wide" data-a="joinAsk" style="margin-top:8px">יש כבר יומן משותף? הצטרפות עם קוד</button>`:''}`;
 }
 function readOnb(){
   document.querySelectorAll('#onbBody [data-ni]').forEach(i=>{draft.names[+i.dataset.ni].name=i.value.trim()});
@@ -833,26 +838,142 @@ function onbSave(){
   if(lost&&!confirm(`להסיר את ${removed.map(b=>b.name).join(' ו')} ואת ${lost} הרישומים? אי אפשר לבטל את זה`))return;
   removed.forEach(b=>{S.events=S.events.filter(e=>e.b!==b.id)});
   const wasOne=S.babies.length<2;
-  S.babies=names.map(x=>({id:x.id,name:x.name,birth:draft.birth||''}));
+  S.babies=names.map(x=>({id:x.id,name:x.name,birth:draft.birth||''}));S.bu=Date.now();
   if(S.babies.length>1&&wasOne)S.cur='all';
   fixCur(S);save();closeOnb();render();
 }
+function syncLine(){
+  if(!S.sync)return 'כבוי. הנתונים רק בטלפון הזה';
+  return {on:'מסונכרן'+(syncAt?' · עודכן '+(Date.now()-syncAt<MIN?'עכשיו':'לפני '+ago(syncAt)):''),connecting:'מתחבר…',offline:'אין אינטרנט. יסונכרן כשהחיבור יחזור',error:syncErr||'תקלה בסנכרון',off:'מתחבר…'}[syncSt];
+}
 function settingsSheet(){
-  const t=S.settings.theme;
+  const t=S.settings.theme,col={on:'var(--diaper-s)',error:'var(--bad)'}[syncSt]||'var(--feed-s)';
   sheet('settings',shHead('הגדרות')+`
     <div class="list"><button class="li" data-a="babies"><span class="ic">${ic('baby')}</span><span>${S.babies.length>1?'התאומים':'התינוק'}</span><small>${S.babies.map(b=>esc(b.name)).join(' ו')}</small></button></div>
+    <span class="sub" style="margin-top:0">יומן משותף להורים</span>
+    ${S.sync?`<div class="syncbox"><span class="dot" style="--c:${col}"></span><span id="syncTxt">${syncLine()}</span></div>
+      <button class="btn wide" data-a="shareFam">${ic('share','sm')}הזמנת ההורה השני</button>
+      <p class="note" style="margin:10px 2px 6px">ההורה השני פותח את הקישור ומצטרף בלחיצה. כל מה שאחד רושם מופיע אצל השני תוך שניות, גם אם רשמתם בלי אינטרנט.</p>
+      <button class="btn ghost wide" data-a="leaveFam">ניתוק הטלפון הזה מהיומן המשותף</button>`
+    :`<p class="note" style="margin:0 2px 12px">יומן אחד לשני ההורים: מה שאחד רושם מופיע אצל השני תוך שניות.</p>
+      <div class="brow" style="margin-top:0"><button class="btn" data-a="createFam">פתיחת יומן משותף</button><button class="btn line" data-a="joinAsk">יש לי קוד</button></div>`}
+    <div class="sep" style="margin-top:16px"></div>
     <div class="field"><span>תצוגה</span>${segHtml('theme',t,[['auto','לפי השעה'],['day','יום'],['night','לילה']])}</div>
     <div class="sep"></div>
     <div class="list">
       <button class="li" data-a="shareDay"><span class="ic">${ic('share')}</span><span>שיתוף סיכום היום</span><small>לוואטסאפ</small></button>
       <button class="li" data-a="exportJson"><span class="ic">${ic('down')}</span><span>גיבוי</span><small>קובץ JSON</small></button>
-      <button class="li" data-a="import"><span class="ic">${ic('up')}</span><span>מיזוג מגיבוי</span><small>מהטלפון השני</small></button>
+      <button class="li" data-a="import"><span class="ic">${ic('up')}</span><span>שחזור מגיבוי</span><small>מיזוג בלי כפילויות</small></button>
       <button class="li" data-a="exportCsv"><span class="ic">${ic('table')}</span><span>ייצוא לאקסל</span><small>לרופא או לטיפת חלב</small></button>
     </div>
-    <p class="note">הנתונים נשמרים רק בדפדפן של הטלפון הזה. כדי לעבוד משני טלפונים, שולחים גיבוי מאחד וממזגים בשני. רישומים זהים לא יוכפלו.</p>
     <div class="sep"></div>
     <button class="btn danger wide" data-a="wipe">${ic('trash','sm')}מחיקת כל הרישומים</button>`);
 }
+
+/* ---------- family sync: local first, Firestore as the shared copy ---------- */
+const FB_CFG={apiKey:"AIzaSyCS2DSgjZzqRXlnLcKR3pFOkJl4f8Fwl70",authDomain:"baby-boss-371d0.firebaseapp.com",projectId:"baby-boss-371d0",storageBucket:"baby-boss-371d0.firebasestorage.app",messagingSenderId:"432043203867",appId:"1:432043203867:web:d8bea2a62e8d2669ef07be"};
+const SDK='https://www.gstatic.com/firebasejs/10.12.2/';
+const EV_KEYS=['id','b','t','start','end','side','ml','k','note','u','x','done'];
+let FB=null,syncSt='off',syncErr='',syncAt=0,unsubs=[],pushT=null,pushing=false,retryT=null;
+const clean=e=>{const o={};EV_KEYS.forEach(k=>{if(e[k]!==undefined&&e[k]!==null&&e[k]!=='')o[k]=e[k]});return o};
+async function fbLoad(){
+  if(FB)return FB;
+  const [a,au,fs]=await Promise.all([import(SDK+'firebase-app.js'),import(SDK+'firebase-auth.js'),import(SDK+'firebase-firestore.js')]);
+  const app=a.initializeApp(FB_CFG),auth=au.getAuth(app);
+  await new Promise(r=>{const u=au.onAuthStateChanged(auth,()=>{u();r()})});
+  if(!auth.currentUser)await au.signInAnonymously(auth);
+  FB={app,auth,db:fs.getFirestore(app),fs};return FB;
+}
+function setSync(st,err){
+  syncSt=st;syncErr=err||'';
+  const d=$('sdot');if(d)d.style.background=S.sync?({on:'var(--diaper-s)',error:'var(--bad)'}[st]||'var(--feed-s)'):'transparent';
+  if(sheetKind==='settings'){const t=$('syncTxt');if(t)t.textContent=syncLine()}
+}
+function fail(e){
+  const code=e&&e.code||'';
+  setSync(navigator.onLine?'error':'offline',code==='permission-denied'?'אין גישה ליומן. כדאי לבדוק את הקישור':navigator.onLine?'תקלה בסנכרון, מנסה שוב':'');
+  clearTimeout(retryT);retryT=setTimeout(syncStart,30000);
+}
+function schedulePush(){clearTimeout(pushT);pushT=setTimeout(pushNow,400)}
+async function pushNow(){
+  if(!S.sync||!FB||pushing)return;pushing=true;
+  try{
+    const {db,fs}=FB,fam=fs.doc(db,'families',S.sync.fid);
+    if((S.bu||0)>(S.sync.bpush||0)){const bu=S.bu;await fs.setDoc(fam,{babies:S.babies,u:bu,su:fs.serverTimestamp()},{merge:true});S.sync.bpush=bu}
+    const pend=S.events.filter(e=>e._s!==(e.u||0));
+    for(let i=0;i<pend.length;i+=400){
+      const chunk=pend.slice(i,i+400),b=fs.writeBatch(db);
+      chunk.forEach(e=>b.set(fs.doc(fam,'events',e.id),Object.assign(clean(e),{su:fs.serverTimestamp()})));
+      const us=chunk.map(e=>e.u||0);await b.commit();chunk.forEach((e,k)=>{if((e.u||0)===us[k])e._s=us[k]});
+    }
+    saveLocal();syncAt=Date.now();setSync('on');
+  }catch(e){fail(e)}
+  finally{pushing=false;if(S.sync&&S.events.some(e=>e._s!==(e.u||0)))schedulePush()}
+}
+async function syncStart(){
+  clearTimeout(retryT);
+  if(!S.sync)return;
+  if(!navigator.onLine){setSync('offline');return}
+  try{
+    if(syncSt!=='on')setSync('connecting');
+    const {db,fs}=await fbLoad();
+    unsubs.forEach(u=>u());unsubs=[];
+    const fam=fs.doc(db,'families',S.sync.fid);
+    unsubs.push(fs.onSnapshot(fam,snap=>{const d=snap.data();if(d&&Array.isArray(d.babies)&&d.babies.length&&(d.u||0)>(S.bu||0)){S.babies=d.babies;S.bu=d.u;S.sync.bpush=d.u;fixCur(S);saveLocal();render()}},fail));
+    const from=Math.max(0,(S.sync.pull||0)-60000);
+    unsubs.push(fs.onSnapshot(fs.query(fs.collection(fam,'events'),fs.where('su','>',fs.Timestamp.fromMillis(from))),snap=>{
+      let ch=false,mx=S.sync.pull||0;
+      snap.docChanges().forEach(c=>{
+        const d=c.doc.data({serverTimestamps:'none'});if(!d||!d.su)return;mx=Math.max(mx,d.su.toMillis());
+        const r=clean(d);r._s=r.u||0;const i=S.events.findIndex(x=>x.id===r.id);
+        if(i<0){S.events.push(r);ch=true}else if((r.u||0)>(S.events[i].u||0)){S.events[i]=r;ch=true}else if((r.u||0)===(S.events[i].u||0))S.events[i]._s=r._s;
+      });
+      S.sync.pull=mx;saveLocal();if(ch)render();syncAt=Date.now();setSync('on');
+    },fail));
+    pushNow();
+  }catch(e){fail(e)}
+}
+function newFid(){const a='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789',r=crypto.getRandomValues(new Uint8Array(28));return Array.from(r,x=>a[x%a.length]).join('')}
+const famUrl=()=>location.origin+location.pathname+'?join='+S.sync.fid;
+async function shareFam(){
+  if(!S.sync)return;const url=famUrl(),txt='הצטרפות ליומן של '+S.babies.map(b=>b.name).join(' ו')+' ב-Baby Boss';
+  try{if(navigator.share){await navigator.share({title:'Baby Boss',text:txt,url});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(txt+'\n'+url);toast('הקישור הועתק. אפשר להדביק בוואטסאפ')}catch(e){toast('לא הצלחתי להעתיק')}
+}
+async function createFam(){
+  S.sync={fid:newFid(),pull:0,bpush:0};S.bu=S.bu||Date.now();S.events.forEach(e=>{delete e._s});saveLocal();
+  settingsSheet();await syncStart();settingsSheet();
+}
+function joinSheet(fid){
+  sheet('join',shHead('הצטרפות ליומן משותף')+`<p class="note" style="font-size:15px;color:var(--ink2)">${S.sync&&S.sync.fid!==fid?'הטלפון הזה כבר מחובר ליומן אחר, והוא יעבור ליומן החדש. ':''}הרישומים שכבר יש בטלפון הזה יתווספו ליומן המשותף, בלי כפילויות.</p>
+    ${fid?'':`<label class="field"><span>קוד או קישור</span><input id="joinIn" autocomplete="off" autocapitalize="off" spellcheck="false" dir="ltr"></label>`}
+    <div class="brow"><button class="btn" data-a="joinGo" data-v="${esc(fid||'')}">הצטרפות</button><button class="btn line" data-a="close">לא עכשיו</button></div>`);
+}
+async function joinFam(fid){
+  fid=(fid||'').trim();const m=fid.match(/[?&]join=([A-Za-z0-9]+)/);if(m)fid=m[1];
+  if(!/^[A-Za-z0-9]{20,40}$/.test(fid)){toast('הקוד לא תקין');return}
+  if(S.sync&&S.sync.fid===fid){closeSheet();toast('הטלפון כבר מחובר ליומן הזה');return}
+  toast('מתחבר…');
+  try{
+    const {db,fs}=await fbLoad(),snap=await fs.getDoc(fs.doc(db,'families',fid));
+    if(!snap.exists()){toast('לא מצאתי יומן עם הקוד הזה');return}
+    const d=snap.data(),rb=Array.isArray(d.babies)?d.babies:[];
+    unsubs.forEach(u=>u());unsubs=[];
+    if(rb.length){
+      const map={};S.babies.forEach((b,i)=>{const r=rb.find(x=>(x.name||'').trim()===(b.name||'').trim())||rb[i]||rb[0];map[b.id]=r.id});
+      const now=Date.now();S.events.forEach(e=>{if(map[e.b]&&map[e.b]!==e.b){e.b=map[e.b];e.u=now}});
+      S.babies=rb;S.bu=d.u||0;S.sync={fid,pull:0,bpush:d.u||0};
+    }else{S.bu=S.bu||Date.now();S.sync={fid,pull:0,bpush:0}}
+    S.events.forEach(e=>{delete e._s});fixCur(S);saveLocal();
+    closeSheet();closeOnb();render();await syncStart();toast('הצטרפתם ליומן המשותף');
+  }catch(e){fail(e);toast('לא הצלחתי להתחבר. כדאי לנסות שוב')}
+}
+function leaveFam(){
+  if(!confirm('לנתק את הטלפון הזה מהיומן המשותף? הרישומים יישארו בטלפון, אבל לא יתעדכנו יותר מההורה השני'))return;
+  unsubs.forEach(u=>u());unsubs=[];S.sync=null;S.events.forEach(e=>{delete e._s});saveLocal();setSync('off');settingsSheet();toast('הטלפון נותק מהיומן המשותף');
+}
+window.addEventListener('online',()=>syncStart());
+window.addEventListener('offline',()=>{if(S.sync)setSync('offline')});
 
 /* ---------- files ---------- */
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
@@ -878,7 +999,7 @@ function merge(d){
   const map=new Map(S.events.map(e=>[e.id,e]));let add=0,upd=0;
   inc.forEach(e=>{if(!e||typeof e!=='object'||!e.id||!e.t||!e.start)return;const c=map.get(e.id);if(!c){map.set(e.id,e);add++}else if((e.u||0)>(c.u||0)){map.set(e.id,e);upd++}});
   if(Array.isArray(d.babies))d.babies.forEach(b=>{if(b&&b.id&&b.name&&!S.babies.some(x=>x.id===b.id))S.babies.push({id:b.id,name:b.name,birth:b.birth||''})});
-  S.events=[...map.values()];fixCur(S);
+  S.events=[...map.values()];S.bu=Date.now();fixCur(S);
   commit(`מוזג: ${add} חדשים, ${upd} עודכנו`,before);
 }
 $('imp').addEventListener('change',e=>{
@@ -949,6 +1070,11 @@ document.addEventListener('click',ev=>{
     case 'edDel':{const e=S.events.find(x=>x.id===ed.id);if(!e)break;const before=snap();e.x=1;put(e);closeSheet();commit('נמחק',before);break}
     /* settings */
     case 'settings':if(!S.babies.length)onboarding();else settingsSheet();break;
+    case 'createFam':createFam();break;
+    case 'shareFam':shareFam();break;
+    case 'leaveFam':leaveFam();break;
+    case 'joinAsk':joinSheet('');break;
+    case 'joinGo':joinFam(v||($('joinIn')&&$('joinIn').value));break;
     case 'babies':closeSheet();onboarding();break;
     case 'twins':readOnb();draft.twins=!draft.twins;paintOnb(!S.babies.length);if(draft.twins)setTimeout(()=>$('nm1')&&!$('nm1').value&&$('nm1').focus(),50);break;
     case 'onbSave':onbSave();break;
@@ -959,7 +1085,7 @@ document.addEventListener('click',ev=>{
     case 'exportCsv':exportCsv();break;
     case 'import':$('imp').click();break;
     case 'wipe':{const n=E().length;if(!n){toast('אין רישומים');break}
-      if(confirm(`למחוק ${n} רישומים? מומלץ לגבות קודם. אי אפשר לבטל את זה`)){S.events=[];save();closeSheet();render();toast('כל הרישומים נמחקו')}break}
+      if(confirm(S.sync?`למחוק ${n} רישומים מהיומן המשותף? הם יימחקו גם אצל ההורה השני. אי אפשר לבטל את זה`:`למחוק ${n} רישומים? מומלץ לגבות קודם. אי אפשר לבטל את זה`)){if(S.sync)E().forEach(e=>{e.x=1;put(e)});else S.events=[];save();closeSheet();render();toast('כל הרישומים נמחקו')}break}
   }
 });
 
@@ -969,11 +1095,13 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('#o
 /* ---------- clock ---------- */
 setInterval(()=>{document.querySelectorAll('[data-clock]').forEach(el=>{el.textContent=clock((+el.dataset.base||0)+Date.now()-(+el.dataset.clock))})},1000);
 setInterval(()=>{if(sheetKind!=='edit'&&!$('onb').classList.contains('on'))render()},30000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('onb').classList.contains('on')){S=load();render()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('onb').classList.contains('on')){S=load();render();if(S.sync&&syncSt!=='on')syncStart();else if(S.sync)pushNow()}});
 window.addEventListener('storage',e=>{if(e.key===KEY){S=load();render()}});
 
 render();
-if(!S.babies.length)onboarding();
+{const jp=new URLSearchParams(location.search).get('join');
+ if(jp){history.replaceState(null,'',location.pathname);joinSheet(jp)}else if(!S.babies.length)onboarding();}
+if(S.sync)syncStart();
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
