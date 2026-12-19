@@ -298,6 +298,9 @@ input[type=date]{position:relative}
 .ib{position:relative}
 .sdot{position:absolute;top:9px;inset-inline-end:9px;width:9px;height:9px;border-radius:50%;background:transparent;box-shadow:0 0 0 2px var(--raised)}
 .syncbox{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 14px;border-radius:16px;background:var(--raised);margin-bottom:10px;font-size:15px}
+.famcode{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;margin-top:10px;padding:10px 14px;border-radius:16px;background:var(--raised);text-align:start}
+.famcode span{font-size:12px;color:var(--muted)}
+.famcode code{font:500 14px ui-monospace,Menlo,monospace;direction:ltr;word-break:break-all;color:var(--ink2)}
 /* quick time chips */
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{min-height:44px;padding:0 14px;border-radius:14px;background:var(--raised);font:500 15px var(--num);color:var(--ink)}
@@ -853,6 +856,7 @@ function settingsSheet(){
     <span class="sub" style="margin-top:0">יומן משותף להורים</span>
     ${S.sync?`<div class="syncbox"><span class="dot" style="--c:${col}"></span><span id="syncTxt">${syncLine()}</span></div>
       <button class="btn wide" data-a="shareFam">${ic('share','sm')}הזמנת ההורה השני</button>
+      <button class="famcode" data-a="copyCode" aria-label="העתקת קוד המשפחה"><span>קוד המשפחה</span><code id="famCode">${esc(S.sync.fid)}</code></button>
       <p class="note" style="margin:10px 2px 6px">ההורה השני פותח את הקישור ומצטרף בלחיצה. כל מה שאחד רושם מופיע אצל השני תוך שניות, גם אם רשמתם בלי אינטרנט.</p>
       <button class="btn ghost wide" data-a="leaveFam">ניתוק הטלפון הזה מהיומן המשותף</button>`
     :`<p class="note" style="margin:0 2px 12px">יומן אחד לשני ההורים: מה שאחד רושם מופיע אצל השני תוך שניות.</p>
@@ -1072,6 +1076,7 @@ document.addEventListener('click',ev=>{
     case 'settings':if(!S.babies.length)onboarding();else settingsSheet();break;
     case 'createFam':createFam();break;
     case 'shareFam':shareFam();break;
+    case 'copyCode':navigator.clipboard&&navigator.clipboard.writeText(S.sync.fid).then(()=>toast('הקוד הועתק'),()=>toast('לא הצלחתי להעתיק'));break;
     case 'leaveFam':leaveFam();break;
     case 'joinAsk':joinSheet('');break;
     case 'joinGo':joinFam(v||($('joinIn')&&$('joinIn').value));break;
