@@ -1,5 +1,5 @@
 // Offline support. Online: fetch the latest file and refresh the cache. Offline: serve the cached copy.
-const VERSION = 'baby-boss-v8';
+const VERSION = 'baby-boss-v9';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'fonts/bricolage.woff', 'fonts/noto-hebrew.woff'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));

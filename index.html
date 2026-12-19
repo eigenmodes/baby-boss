@@ -836,7 +836,7 @@ function onbSave(){
   const removed=S.babies.filter(b=>!names.some(x=>x.id===b.id));
   const lost=removed.reduce((t,b)=>t+E(b.id).length,0);
   if(lost&&!confirm(`להסיר את ${removed.map(b=>b.name).join(' ו')} ואת ${lost} הרישומים? אי אפשר לבטל את זה`))return;
-  removed.forEach(b=>{S.events=S.events.filter(e=>e.b!==b.id)});
+  removed.forEach(b=>{if(S.sync)S.events.forEach(e=>{if(e.b===b.id&&!e.x){e.x=1;put(e)}});else S.events=S.events.filter(e=>e.b!==b.id)});
   const wasOne=S.babies.length<2;
   S.babies=names.map(x=>({id:x.id,name:x.name,birth:draft.birth||''}));S.bu=Date.now();
   if(S.babies.length>1&&wasOne)S.cur='all';
@@ -983,7 +983,7 @@ async function deliver(name,text,type){
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
   setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);
 }
-function exportJson(){deliver('baby-boss-'+today()+'.json',JSON.stringify({app:'baby-boss',v:1,exported:Date.now(),babies:S.babies,events:S.events}),'application/json')}
+function exportJson(){deliver('baby-boss-'+today()+'.json',JSON.stringify({app:'baby-boss',v:1,exported:Date.now(),babies:S.babies,events:S.events.map(clean)}),'application/json')}
 function exportCsv(){
   const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
   const rows=[['תינוק','סוג','פירוט','התחלה','סיום','דקות','מ״ל','הערה']];
