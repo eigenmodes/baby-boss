@@ -3,274 +3,303 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>בייבי בוס</title>
-<meta name="description" content="יומן האכלות, שינה וחיתולים לתינוק או לתאומים. הנתונים נשמרים רק במכשיר.">
+<title>Baby Boss</title>
+<meta name="description" content="יומן האכלות, שינה וחיתולים לתינוק או לתאומים. הנתונים נשמרים רק בטלפון.">
 <meta name="robots" content="noindex">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#f7f4ee">
+<meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="בייבי בוס">
+<meta name="apple-mobile-web-app-title" content="Baby Boss">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/noto-hebrew.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="fonts/bricolage.woff" as="font" type="font/woff" crossorigin>
 <!--
-  Direction
-  Product:   a one-hand log of feeds, sleep and diapers for a newborn or twins, for tired parents, often at 3am
-  Character: calm, exact, soft
-  World:     a nursery at night, a dim lamp and a wall clock
-  Moments:   the 24-hour day strip and the weekly sleep map
-  Signature: the 24-hour strip, used for every day
-  Design passes follow unslop by Damir Sokolovsky (@heydamir), CC BY 4.0 — https://github.com/heydamir/unslop
-  UX checks from ui-ux-pro-max (nextlevelbuilder/ui-ux-pro-max-skill)
+  Baby Boss — direction "Day Blocks", chosen 2026-12-19 ("whatever is most recommended for parents who need some color and joy")
+  Character: cheerful, bold, calm at night. World: a nursery by day, a night lamp at 3am.
+  Signature: blocks whose length is time — the action tiles, the 24h strip and the day capsules.
+  Process: huashu-design (three-direction gate), taste-skill, unslop (CC BY 4.0, Damir Sokolovsky), ui-ux-pro-max checks.
+  Fonts: Bricolage Grotesque, Noto Sans Hebrew (SIL OFL, see fonts/).
 -->
 <style>
+@font-face{font-family:"Bricolage";src:url("fonts/bricolage.woff") format("woff");font-weight:500 800;font-stretch:75% 100%;font-display:swap}
+@font-face{font-family:"Noto Hebrew";src:url("fonts/noto-hebrew.woff") format("woff");font-weight:100 900;font-stretch:62.5% 100%;font-display:swap}
 :root{
   color-scheme:light;
-  --bg:#f7f4ee;--card:#fdfbf7;--raised:#efe9df;--line:rgba(31,27,22,.08);--line2:rgba(31,27,22,.14);
-  --ink:#1f1b16;--ink2:#5e554a;--muted:#736a5e;
-  --sleep:#4a5bc4;--sleep-bg:rgba(74,91,196,.12);
-  --feed:#a8530b;--feed-fill:#e39a35;--feed-bg:rgba(227,154,53,.16);
-  --diaper:#3b7a4f;--diaper-fill:#5c9d6f;
-  --night:rgba(74,91,196,.07);
-  --bad:#c03a2b;
-  --btn:#1f1b16;--btn-ink:#fdfbf7;
-  --sh:0 1px 2px rgba(0,0,0,.05);--sh-f:0 8px 24px rgba(0,0,0,.08);
-  --ease:cubic-bezier(.22,1,.36,1)
+  --bg:#ffffff;--card:#ffffff;--raised:#f2f3f5;--raised2:#e9ebee;--line:rgba(22,24,29,.08);--line2:rgba(22,24,29,.16);
+  --ink:#16181d;--ink2:#4f5561;--muted:#6b717c;--on:#16181d;
+  --feed:#ffd75e;--feed-t:#fff3c4;--feed-s:#f2b705;
+  --sleep:#9fd0ff;--sleep-t:#e3f1ff;--sleep-s:#4d9be6;
+  --diaper:#ffb4a6;--diaper-t:#ffe6e0;--diaper-s:#ff7a66;
+  --night:rgba(77,155,230,.08);
+  --btn:#16181d;--btn-ink:#ffffff;--bad:#d4372c;
+  --sh:0 1px 2px rgba(22,24,29,.06);--sh-f:0 16px 40px rgba(22,24,29,.16);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --num:"Bricolage","Noto Hebrew",system-ui,sans-serif
 }
 :root[data-theme=night]{
   color-scheme:dark;
-  --bg:#161513;--card:#1c1a18;--raised:#262421;--line:rgba(239,233,222,.08);--line2:rgba(239,233,222,.14);
-  --ink:#e9e2d6;--ink2:#a9a296;--muted:#8a847a;
-  --sleep:#8e9cf0;--sleep-bg:rgba(142,156,240,.14);
-  --feed:#e9a23b;--feed-fill:#d9922f;--feed-bg:rgba(233,162,59,.14);
-  --diaper:#7cbf92;--diaper-fill:#5f9f73;
-  --night:rgba(142,156,240,.06);
-  --bad:#e5484d;
-  --btn:#e9e2d6;--btn-ink:#161513;
-  --sh:none;--sh-f:0 8px 24px rgba(0,0,0,.4)
+  --bg:#111215;--card:#1a1c20;--raised:#23252b;--raised2:#2c2f36;--line:rgba(241,242,244,.08);--line2:rgba(241,242,244,.16);
+  --ink:#eff0f2;--ink2:#aab0ba;--muted:#858b96;--on:#111215;
+  --feed:#b8963c;--feed-t:rgba(217,180,74,.14);--feed-s:#d9b44a;
+  --sleep:#5d86b3;--sleep-t:rgba(122,169,217,.14);--sleep-s:#7aa9d9;
+  --diaper:#b5766a;--diaper-t:rgba(217,142,128,.14);--diaper-s:#d98e80;
+  --night:rgba(122,169,217,.07);
+  --btn:#eff0f2;--btn-ink:#111215;--bad:#ef6a60;
+  --sh:none;--sh-f:0 16px 40px rgba(0,0,0,.5)
 }
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:400 16px/1.5 Rubik,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;transition:background-color .3s var(--ease),color .3s var(--ease)}
-button,input,select{font:inherit;color:inherit}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:400 16px/1.5 "Noto Hebrew",system-ui,sans-serif;-webkit-tap-highlight-color:transparent;transition:background-color .3s var(--ease),color .3s var(--ease)}
+button,input{font:inherit;color:inherit}
 button{border:0;background:none;cursor:pointer;touch-action:manipulation;transition:background-color .15s var(--ease),transform .15s var(--ease),opacity .15s var(--ease)}
-button:active{transform:scale(.98)}
-:focus-visible{outline:2px solid var(--sleep);outline-offset:2px}
+button:active{transform:scale(.97)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .hide{display:none!important}
-.num{font-variant-numeric:tabular-nums}
-.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.i.sm{width:16px;height:16px}
-.i.lg{width:24px;height:24px}
-[dir=rtl] .flip{transform:scaleX(-1)}
+.n{font-family:var(--num);font-variant-numeric:tabular-nums}
+.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.i.sm{width:18px;height:18px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 
-.wrap{max-width:600px;margin:0 auto;padding:max(12px,env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom))}
+.wrap{max-width:560px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 20px calc(48px + env(safe-area-inset-bottom))}
 
-/* top bar */
-.top{display:flex;align-items:center;gap:12px;padding:8px 0 16px}
-.top .ttl{flex:1}
-.top h1{margin:0;font-size:24px;font-weight:500;line-height:1.2}
-.top p{margin:0;font-size:13px;color:var(--muted)}
-.ib{display:grid;place-items:center;width:44px;height:44px;border-radius:10px;background:var(--card);box-shadow:var(--sh),inset 0 0 0 1px var(--line);color:var(--ink2)}
-.ib:hover{background:var(--raised)}
+/* header */
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding-top:12px}
+.wm{margin:0;font:800 56px/.9 "Bricolage",sans-serif;font-stretch:78%;letter-spacing:-.02em;direction:ltr;text-align:right}
+.tools{display:flex;gap:8px}
+.ib{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--raised);color:var(--ink2)}
+.ib:hover{background:var(--raised2)}
+.ib:disabled{opacity:.3;cursor:default}
+.who{display:inline-flex;align-items:center;gap:8px;margin-top:12px;min-height:40px;padding:0 14px;border-radius:999px;background:var(--raised);font-size:15px;color:var(--ink2)}
+.who b{font-weight:600;color:var(--ink)}
 
-/* segmented */
-.seg{display:flex;gap:4px;padding:4px;border-radius:12px;background:var(--raised);margin-bottom:16px}
-.seg button{flex:1;min-height:40px;border-radius:8px;font-size:15px;font-weight:500;color:var(--ink2);display:flex;align-items:center;justify-content:center;gap:8px}
-.seg button.on{background:var(--card);color:var(--ink);box-shadow:var(--sh),inset 0 0 0 1px var(--line)}
-.dot{width:8px;height:8px;border-radius:50%;flex:none;background:var(--c,var(--muted))}
+/* baby switcher */
+.seg{display:flex;gap:4px;padding:4px;border-radius:16px;background:var(--raised)}
+.seg button{flex:1;min-height:44px;border-radius:12px;font-size:15px;font-weight:500;color:var(--ink2);display:flex;align-items:center;justify-content:center;gap:8px}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:var(--sh),0 0 0 1px var(--line)}
+#babySeg{margin-top:16px}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;background:var(--c,var(--muted))}
+.bname{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;margin:4px 2px -2px}
 
-.card{background:var(--card);border-radius:16px;box-shadow:var(--sh),inset 0 0 0 1px var(--line);padding:16px}
-.stack{display:grid;gap:12px;margin-bottom:24px}
-.bname{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--ink2);margin:4px 0 -4px}
+.stack{display:grid;gap:12px}
+#now{margin-top:20px}
 
-/* live timers */
-.live{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;padding:16px;border-radius:16px;background:var(--tone-bg);box-shadow:inset 0 0 0 1px var(--line)}
-.live .lab{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--tone)}
-.live .tm{display:block;font-size:40px;font-weight:500;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:0}
-.live .meta{font-size:13px;color:var(--ink2)}
-.live .acts{display:grid;gap:8px;justify-items:stretch}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:10px;background:var(--btn);color:var(--btn-ink);font-weight:500;font-size:16px}
-.btn.alt{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line2)}
-.btn.ghost{background:none;color:var(--ink2);min-height:36px;font-size:14px;font-weight:400}
-.btn.danger{background:none;color:var(--bad);box-shadow:inset 0 0 0 1px var(--line2)}
+/* live block */
+.live{border-radius:28px;padding:20px;background:var(--tone);color:var(--on)}
+.live .lab{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:600}
+.live .tm{display:block;font:700 64px/1 var(--num);font-stretch:85%;letter-spacing:-.01em;margin:12px 0 4px;font-variant-numeric:tabular-nums}
+.live .meta{font-size:14px;opacity:.75}
+.live .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:16px;background:var(--btn);color:var(--btn-ink);font-weight:600;font-size:16px}
+.btn.soft{background:rgba(255,255,255,.55);color:#16181d}
+.btn.ghost{background:none;color:inherit;font-weight:500;opacity:.8;padding:0 12px}
+.btn.line{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line2)}
+.btn.danger{background:none;color:var(--bad);box-shadow:inset 0 0 0 1.5px var(--line2)}
 .btn.wide{width:100%}
+:root[data-theme=night] .live{background:var(--tint);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+:root[data-theme=night] .live .tm{color:var(--solid)}
+:root[data-theme=night] .live .btn.soft{background:var(--raised2);color:var(--ink)}
+:root[data-theme=night] .btn.soft{background:rgba(17,18,21,.25);color:#111215}
 
-/* since strip */
-.since{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0}
-.since>div{padding:12px 12px;display:grid;gap:2px}
-.since>div+div{border-inline-start:1px solid var(--line)}
-.since small{font-size:13px;color:var(--muted)}
-.since b{font-size:20px;font-weight:500;line-height:1.3;font-variant-numeric:tabular-nums}
-.since span{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+/* the three blocks */
+.blocks{display:grid;grid-template-columns:1.2fr 1fr;grid-template-rows:1fr 1fr;gap:10px;margin-top:20px}
+.blk{position:relative;display:flex;flex-direction:column;align-items:flex-start;text-align:start;border-radius:26px;padding:18px;min-height:116px;background:var(--tone);color:var(--on)}
+.blk .i{position:absolute;inset-inline-end:16px;top:16px}
+.blk b{font-size:20px;font-weight:700;line-height:1.2}
+.blk small{font-size:14px;opacity:.78;margin-top:2px}
+.blk.big{grid-row:span 2;min-height:242px}
+.blk .bn{margin-top:auto;font:700 48px/1 var(--num);font-stretch:85%;font-variant-numeric:tabular-nums}
+.blk .bn+small{margin-top:4px}
+.t-feed{--tone:var(--feed);--tint:var(--feed-t);--solid:var(--feed-s)}
+.t-sleep{--tone:var(--sleep);--tint:var(--sleep-t);--solid:var(--sleep-s)}
+.t-diaper{--tone:var(--diaper);--tint:var(--diaper-t);--solid:var(--diaper-s)}
 
-/* main actions */
-.acts3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:24px}
-.act{display:grid;justify-items:center;align-content:center;gap:4px;min-height:104px;padding:12px 8px;border-radius:16px;background:var(--card);box-shadow:var(--sh),inset 0 0 0 1px var(--line);text-align:center}
-.act:hover{background:var(--raised)}
-.act .ico{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--tone-bg);color:var(--tone)}
-.act b{font-size:16px;font-weight:500;line-height:1.3}
-.act small{font-size:12px;color:var(--muted);line-height:1.3}
-.act.on{background:var(--tone-bg);box-shadow:inset 0 0 0 1px var(--line2)}
+/* per-baby mini status (twins) */
+.mini{display:grid;grid-template-columns:minmax(0,1.2fr) repeat(3,minmax(0,1fr));align-items:center;gap:4px 12px;padding:14px 16px;border-radius:20px;background:var(--raised);font-size:14px}
+.mini .h{color:var(--muted);font-size:12px}
+.mini .v{font:600 16px/1.3 var(--num);font-variant-numeric:tabular-nums;white-space:nowrap}
+.mini .bname{overflow:hidden}.mini .bname bdi{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* tabs */
+.tabs{margin:28px 0 16px}
 
 /* period header */
-.ph{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
-.ph h2{margin:0;font-size:18px;font-weight:500;text-align:center;flex:1}
-.ph h2 small{display:block;font-size:13px;font-weight:400;color:var(--muted)}
-.ph .ib:disabled{opacity:.35;cursor:default}
+.ph{display:flex;align-items:center;gap:8px;margin-bottom:16px}
+.ph h2{flex:1;margin:0;font-size:22px;font-weight:700;line-height:1.2}
+.ph h2 small{display:block;font-size:14px;font-weight:400;color:var(--muted)}
 
 /* stats */
-.big2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.st{padding:16px;border-radius:16px;background:var(--card);box-shadow:var(--sh),inset 0 0 0 1px var(--line);display:grid;gap:2px;align-content:start}
-.st small{font-size:13px;color:var(--ink2);display:flex;align-items:center;gap:6px}
-.st b{font-size:28px;font-weight:500;line-height:1.2;font-variant-numeric:tabular-nums}
-.st span{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
-.st.s b{font-size:22px}
-.st .delta{display:inline-block}
-.grid4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-@media(min-width:520px){.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.st{border-radius:22px;padding:16px;background:var(--tint,var(--raised))}
+.st small{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--ink2)}
+.st b{display:block;font:700 40px/1.1 var(--num);font-stretch:85%;font-variant-numeric:tabular-nums;margin-top:6px}
+.st span{display:block;font-size:13px;color:var(--ink2);margin-top:2px}
+.st .i{color:var(--solid,var(--ink2))}
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(min-width:520px){.quad{grid-template-columns:repeat(4,1fr)}}
+.quad .st{background:var(--raised)}
+.quad .st b{font-size:26px}
+
+/* cards */
+.card{border-radius:24px;padding:18px;background:var(--card);box-shadow:var(--sh),0 0 0 1px var(--line)}
+.card h3{margin:0 0 14px;font-size:17px;font-weight:700}
 
 /* the 24h strip */
-.strip{position:relative;height:32px;border-radius:8px;overflow:hidden;background:
-  linear-gradient(to left,var(--night) 0 29.166%,transparent 29.166% 79.166%,var(--night) 79.166%),var(--raised)}
+.strip{position:relative;height:36px;border-radius:12px;overflow:hidden;background:linear-gradient(to left,var(--night) 0 29.166%,transparent 29.166% 79.166%,var(--night) 79.166%),var(--raised)}
 .strip i{position:absolute;top:0;bottom:0}
-.strip .s{background:var(--sleep);opacity:.9}
-.strip .f{top:8px;bottom:8px;background:var(--feed-fill);border-radius:2px;min-width:3px}
-.strip .d{top:auto;bottom:0;width:3px;height:8px;background:var(--diaper-fill);border-radius:2px 2px 0 0}
-.strip .now{width:2px;background:var(--ink);opacity:.55}
-.strip.sm{height:20px;border-radius:6px}
-.strip.sm .f{top:5px;bottom:5px}
-.strip.sm .d{height:5px}
-.axis{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);padding:4px 0 0;font-variant-numeric:tabular-nums}
-.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--ink2);margin-top:12px}
+.strip .s{background:var(--sleep-s);border-radius:6px}
+.strip .f{top:9px;bottom:9px;background:var(--feed-s);border-radius:4px;min-width:4px}
+.strip .d{top:auto;bottom:0;width:4px;height:9px;background:var(--diaper-s);border-radius:3px 3px 0 0}
+.strip .now{width:2px;background:var(--ink);opacity:.6}
+.strip.sm{height:22px;border-radius:8px}
+.strip.sm .s{border-radius:4px}
+.strip.sm .f{top:6px;bottom:6px}
+.strip.sm .d{height:6px}
+.axis{display:flex;justify-content:space-between;font:500 12px/1 var(--num);color:var(--muted);padding-top:8px;font-variant-numeric:tabular-nums}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--ink2);margin-top:14px}
 .legend span{display:inline-flex;align-items:center;gap:6px}
-.legend i{width:12px;height:8px;border-radius:2px;background:var(--c)}
-.card h3{margin:0 0 12px;font-size:15px;font-weight:500;color:var(--ink2)}
+.legend i{width:14px;height:10px;border-radius:3px;background:var(--c)}
 
-/* week map */
+/* timeline: capsules sized by duration */
+.tl{display:grid;gap:8px}
+.ev{display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:start;text-align:start;width:100%}
+.ev .t{font:500 15px/1.2 var(--num);color:var(--ink2);padding-top:14px;font-variant-numeric:tabular-nums}
+.ev .t small{display:block;font:400 11px "Noto Hebrew";color:var(--muted)}
+.cap{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;border-radius:18px;padding:12px 14px;background:var(--tint);min-height:48px}
+.cap b{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600}
+.cap .i{color:var(--solid)}
+.cap .m{font:500 14px/1.4 var(--num);color:var(--ink2);text-align:end;font-variant-numeric:tabular-nums}
+.cap .m small{display:block;font:400 12px "Noto Hebrew";color:var(--muted)}
+.ev:hover .cap{filter:brightness(.97)}
+.empty{text-align:center;color:var(--muted);padding:24px 8px;margin:0}
+.add{display:flex;justify-content:center;margin-top:12px}
+
+/* week */
 .wmap{display:grid;gap:4px}
-.wrow{display:grid;grid-template-columns:44px 1fr;align-items:center;gap:8px;text-align:start;min-height:44px;padding:2px 0;border-radius:8px}
+.wrow{display:grid;grid-template-columns:48px 1fr;align-items:center;gap:8px;min-height:44px;text-align:start;border-radius:10px;padding:0 2px}
 .wrow:hover{background:var(--raised)}
-.wrow .wl{font-size:13px;line-height:1.2;color:var(--ink2)}
-.wrow .wl b{display:block;font-weight:500;color:var(--ink)}
-.wrow.fut{opacity:.4;pointer-events:none}
-.wrow.today .wl b{color:var(--sleep)}
-
-/* bars */
-.bars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end;height:160px}
-.bar{display:grid;grid-template-rows:auto 1fr auto;height:100%;text-align:center;gap:4px}
-.bar .v{font-size:12px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.wrow .wl{font-size:12px;line-height:1.2;color:var(--muted)}
+.wrow .wl b{display:block;font-size:15px;font-weight:600;color:var(--ink)}
+.wrow.today .wl b{color:var(--sleep-s)}
+.wrow.fut{opacity:.35;pointer-events:none}
+.bars{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;height:170px}
+.bar{display:grid;grid-template-rows:auto 1fr auto;gap:6px;text-align:center}
+.bar .v{font:500 12px var(--num);color:var(--ink2);font-variant-numeric:tabular-nums}
 .bar .col{display:flex;align-items:flex-end}
-.bar .col i{display:block;width:100%;border-radius:6px 6px 2px 2px;background:var(--line2);min-height:2px}
-.bar.cur .col i{background:var(--sleep)}
+.bar .col i{display:block;width:100%;min-height:3px;border-radius:10px 10px 4px 4px;background:var(--sleep-t)}
+.bar.cur .col i{background:var(--sleep-s)}
 .bar .l{font-size:12px;color:var(--muted)}
-
-/* table */
-table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
-th{font-weight:400;color:var(--muted);font-size:13px;text-align:start;padding:8px 4px;border-bottom:1px solid var(--line)}
-td{padding:10px 4px;border-bottom:1px solid var(--line);text-align:start}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-weight:400;font-size:12px;color:var(--muted);text-align:start;padding:8px 4px;border-bottom:1px solid var(--line)}
+td{padding:11px 4px;border-bottom:1px solid var(--line);font-family:var(--num);font-variant-numeric:tabular-nums}
+td:first-child{font-family:"Noto Hebrew";color:var(--ink2)}
 tr:last-child td{border-bottom:0}
-td:first-child{color:var(--ink2)}
-
-/* timeline */
-.tl{display:grid}
-.it{display:grid;grid-template-columns:52px 36px 1fr;align-items:center;gap:8px;min-height:56px;padding:8px 4px;text-align:start;border-radius:10px}
-.it+.it{box-shadow:0 -1px 0 var(--line)}
-.it:hover{background:var(--raised)}
-.it .t{font-size:15px;font-variant-numeric:tabular-nums;color:var(--ink2);line-height:1.2}
-.it .t small{display:block;font-size:11px;color:var(--muted)}
-.it .ic{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--tone-bg);color:var(--tone)}
-.it b{display:flex;align-items:center;gap:6px;font-weight:500;font-size:15px;line-height:1.3}
-.it .m{display:block;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
-.empty{color:var(--muted);font-size:14px;text-align:center;padding:24px 8px;margin:0}
-.addrow{display:flex;justify-content:center;margin-top:8px}
-
-/* tones */
-.t-feed{--tone:var(--feed);--tone-bg:var(--feed-bg)}
-.t-sleep{--tone:var(--sleep);--tone-bg:var(--sleep-bg)}
-.t-diaper{--tone:var(--diaper);--tone-bg:rgba(92,157,111,.14)}
 
 /* sheet */
 .sh{position:fixed;inset:0;z-index:20;display:grid;align-items:end;visibility:hidden}
 .sh.on{visibility:visible}
-.sh .bd{position:absolute;inset:0;background:rgba(10,9,8,.42);opacity:0;transition:opacity .3s var(--ease)}
+.sh .bd{position:absolute;inset:0;background:rgba(10,11,14,.45);opacity:0;transition:opacity .3s var(--ease)}
 .sh.on .bd{opacity:1}
-.sh .pn{position:relative;max-width:600px;width:100%;margin:0 auto;max-height:88vh;overflow:auto;background:var(--card);border-radius:20px 20px 0 0;box-shadow:var(--sh-f);padding:8px 16px calc(24px + env(safe-area-inset-bottom));transform:translateY(24px);opacity:0;transition:transform .3s var(--ease),opacity .3s var(--ease)}
+.sh .pn{position:relative;width:100%;max-width:560px;margin:0 auto;max-height:90vh;overflow:auto;background:var(--card);border-radius:28px 28px 0 0;box-shadow:var(--sh-f);padding:10px 20px calc(24px + env(safe-area-inset-bottom));transform:translateY(32px);opacity:0;transition:transform .32s var(--ease),opacity .32s var(--ease)}
 .sh.on .pn{transform:none;opacity:1}
-.grab{width:36px;height:4px;border-radius:2px;background:var(--line2);margin:4px auto 12px}
-.shh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:16px}
-.shh h3{margin:0;font-size:20px;font-weight:500}
-.shh p{margin:2px 0 0;font-size:13px;color:var(--muted)}
-.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.opt{display:grid;justify-items:center;align-content:center;gap:4px;min-height:80px;padding:8px;border-radius:12px;background:var(--raised);font-weight:500;font-size:16px}
-.opt small{font-size:12px;font-weight:400;color:var(--muted)}
-.opt:hover{box-shadow:inset 0 0 0 1px var(--line2)}
-.opt.rec{box-shadow:inset 0 0 0 2px var(--feed-fill)}
-.opt.done{opacity:.5}
-.opt .i{color:var(--tone,var(--ink2))}
-.grp{margin-bottom:16px}
-.grp>.bname{margin:0 0 8px}
+.grab{width:40px;height:5px;border-radius:3px;background:var(--line2);margin:2px auto 14px}
+.shh{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:18px}
+.shh h3{margin:0;font-size:24px;font-weight:700;line-height:1.2}
+.shh p{margin:4px 0 0;font-size:14px;color:var(--muted)}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.opt{display:grid;justify-items:center;align-content:center;gap:4px;min-height:96px;border-radius:22px;background:var(--tint);font-size:17px;font-weight:600;color:var(--ink)}
+.opt small{font-size:12px;font-weight:400;color:var(--ink2)}
+.opt .i{color:var(--solid)}
+.opt.rec{background:var(--tone);color:var(--on)}
+.opt.rec small,.opt.rec .i{color:var(--on)}
+.opt.done{opacity:.45}
+.grp{margin-bottom:18px}
+.grp>.bname{margin:0 2px 10px}
 .field{display:grid;gap:6px;margin-bottom:16px}
 .field>span{font-size:14px;color:var(--ink2)}
-.field input,.field select{width:100%;min-height:48px;padding:0 12px;border-radius:10px;border:0;background:var(--raised);box-shadow:inset 0 0 0 1px var(--line);font-size:16px}
+.field input{width:100%;min-height:52px;padding:0 14px;border-radius:16px;border:0;background:var(--raised);font-size:17px}
+.field input:focus{outline:2px solid var(--ink);outline-offset:0}
 .field input[type=datetime-local],.field input[type=date],.field input[type=number]{direction:ltr;text-align:end}
-.field .seg{margin:0}
-.row2{display:grid;grid-template-columns:1fr;gap:0}@media(min-width:520px){.row2{grid-template-columns:1fr 1fr;gap:8px}}
-.mls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
-.mls button{min-height:48px;border-radius:10px;background:var(--raised);font-weight:500;font-variant-numeric:tabular-nums}
-.err{color:var(--bad);font-size:14px;margin:-8px 0 12px;min-height:0}
+.row2{display:grid;gap:0}
+@media(min-width:520px){.row2{grid-template-columns:1fr 1fr;gap:10px}}
+.mls{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.mls button{min-height:52px;border-radius:16px;background:var(--feed-t);font:600 17px var(--num)}
+.err{color:var(--bad);font-size:14px;margin:-6px 0 12px}
 .brow{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .brow .btn{flex:1}
-.list{display:grid;gap:4px;margin-bottom:16px}
-.li{display:flex;align-items:center;gap:12px;min-height:52px;padding:0 4px;border-radius:10px;text-align:start;width:100%}
+.list{display:grid;gap:2px;margin-bottom:16px}
+.li{display:flex;align-items:center;gap:14px;width:100%;min-height:56px;padding:0 6px;border-radius:14px;text-align:start}
 .li:hover{background:var(--raised)}
-.li .i{color:var(--ink2)}
-.li span{flex:1}
-.li small{color:var(--muted);font-size:13px}
+.li .ic{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--raised);color:var(--ink2)}
+.li span{flex:1;font-weight:500}
+.li small{font-size:13px;color:var(--muted)}
 .sep{height:1px;background:var(--line);margin:8px 0 16px}
-.babyed{display:grid;gap:8px;padding:12px;border-radius:12px;background:var(--raised);margin-bottom:8px}
-.babyed .field{margin:0}
-.babyed .field input{background:var(--card)}
-.babyed .hd{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;font-weight:500;color:var(--ink2)}
 .note{font-size:13px;color:var(--muted);line-height:1.6;margin:0 0 16px}
 
+/* onboarding / babies screen */
+.onb{position:fixed;inset:0;z-index:25;background:var(--bg);overflow:auto;visibility:hidden;opacity:0;transition:opacity .3s var(--ease)}
+.onb.on{visibility:visible;opacity:1}
+.onb .in{max-width:560px;min-height:100%;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) 24px calc(28px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
+.onb .close{align-self:flex-end}
+.onb .wm{font-size:80px;margin-top:20px}
+.onb .bars5{display:flex;gap:8px;margin:22px 0 30px}
+.onb .bars5 i{height:14px;border-radius:7px}
+.onb h2{margin:0;font-size:28px;font-weight:700;line-height:1.25}
+.onb .lead{margin:6px 0 22px;color:var(--ink2);font-size:16px}
+.onb label{display:block;font-size:14px;color:var(--ink2);margin:0 4px 6px}
+.onb .big:focus{outline:none;border-color:var(--sleep-s)}
+.onb .big{width:100%;height:64px;border-radius:20px;border:2px solid var(--ink);background:var(--card);padding:0 18px;font-size:20px;margin-bottom:14px}
+.onb .soft{width:100%;height:60px;border-radius:20px;border:0;background:var(--raised);padding:0 18px;font-size:17px;margin-bottom:14px}
+.onb input[type=date]{direction:ltr;text-align:end}
+.onb .tw{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:64px;padding:0 18px;border-radius:20px;background:var(--raised);font-size:17px;font-weight:500;margin-bottom:14px}
+.sw{width:56px;height:34px;border-radius:17px;background:var(--raised2);position:relative;transition:background-color .2s var(--ease)}
+.sw::after{content:"";position:absolute;top:4px;inset-inline-start:4px;width:26px;height:26px;border-radius:50%;background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .2s var(--ease)}
+.tw[aria-checked=true] .sw{background:var(--ink)}
+.tw[aria-checked=true] .sw::after{background:var(--feed);transform:translateX(-22px)}
+.onb .go{margin-top:auto;display:flex;align-items:center;justify-content:space-between;width:100%;height:64px;padding:0 22px;border-radius:20px;background:var(--btn);color:var(--btn-ink);font-size:18px;font-weight:700}
+.onb .priv{text-align:center;font-size:13px;color:var(--muted);margin:12px 0 0}
+.onb .err{margin:0 4px 12px}
+.spacer{flex:1;min-height:24px}
+
 /* toast */
-.toast{position:fixed;inset-inline:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:30;max-width:568px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:8px 8px 8px 16px;padding-inline-start:16px;border-radius:12px;background:var(--btn);color:var(--btn-ink);box-shadow:var(--sh-f);font-size:15px;transform:translateY(12px);opacity:0;pointer-events:none;transition:transform .3s var(--ease),opacity .3s var(--ease)}
+.toast{position:fixed;inset-inline:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:30;max-width:528px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:8px;padding-inline-start:18px;border-radius:18px;background:var(--btn);color:var(--btn-ink);box-shadow:var(--sh-f);font-size:15px;transform:translateY(12px);opacity:0;pointer-events:none;transition:transform .3s var(--ease),opacity .3s var(--ease)}
 .toast.on{transform:none;opacity:1;pointer-events:auto}
 .toast span{flex:1;padding-block:8px}
-.toast button{min-height:40px;padding:0 12px;border-radius:8px;font-weight:500;color:var(--btn-ink);box-shadow:inset 0 0 0 1px rgba(127,127,127,.4)}
+.toast button{min-height:40px;padding:0 14px;border-radius:12px;font-weight:600;color:var(--btn-ink);box-shadow:inset 0 0 0 1.5px rgba(128,128,128,.45)}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="top">
-    <div class="ttl"><h1 id="ttl">בייבי בוס</h1><p id="age"></p></div>
-    <button class="ib" id="themeBtn" aria-label="מצב לילה"></button>
-    <button class="ib" data-a="settings" aria-label="הגדרות" id="setBtn"></button>
+    <h1 class="wm">Baby<br>Boss</h1>
+    <div class="tools">
+      <button class="ib" id="themeBtn" aria-label="מצב לילה"></button>
+      <button class="ib" data-a="settings" id="setBtn" aria-label="הגדרות"></button>
+    </div>
   </header>
-
+  <button class="who hide" id="who" data-a="babies"></button>
   <div class="seg hide" id="babySeg" role="tablist" aria-label="תינוק"></div>
 
   <div id="now" class="stack"></div>
 
-  <div class="acts3">
-    <button class="act t-feed" data-a="feed" id="aFeed"></button>
-    <button class="act t-sleep" data-a="sleep" id="aSleep"></button>
-    <button class="act t-diaper" data-a="diaper" id="aDiaper"></button>
+  <div class="blocks">
+    <button class="blk big t-feed" data-a="feed" id="aFeed"></button>
+    <button class="blk t-sleep" data-a="sleep" id="aSleep"></button>
+    <button class="blk t-diaper" data-a="diaper" id="aDiaper"></button>
   </div>
 
-  <div class="seg" role="tablist" aria-label="תצוגה">
-    <button data-a="view" data-v="day" id="vDay" class="on">יום</button>
-    <button data-a="view" data-v="week" id="vWeek">שבוע</button>
+  <div class="seg tabs" role="tablist" aria-label="תצוגה">
+    <button data-a="view" data-v="day" id="vDay" class="on">היום</button>
+    <button data-a="view" data-v="week" id="vWeek">השבוע</button>
   </div>
 
   <section id="day"></section>
   <section id="week" class="hide"></section>
 </div>
+
+<div class="onb" id="onb" aria-hidden="true"><div class="in" id="onbBody"></div></div>
 
 <div class="sh" id="sheet" aria-hidden="true">
   <div class="bd" data-a="close"></div>
@@ -281,9 +310,10 @@ td:first-child{color:var(--ink2)}
 
 <script>
 'use strict';
-/* ---------- icons (lucide, 1.5 stroke) ---------- */
+/* ---------- icons (lucide) ---------- */
 const IC={
   milk:'<path d="M8 2h8"/><path d="M9 2v2.8a4 4 0 0 1-.7 2.2l-.6 1A4 4 0 0 0 7 10.2V20a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-9.8a4 4 0 0 0-.7-2.2l-.6-1A4 4 0 0 1 15 4.8V2"/><path d="M7 15a6.5 6.5 0 0 1 5 0 6.5 6.5 0 0 0 5 0"/>',
+  heart:'<path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/>',
   moon:'<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
   sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
   diaper:'<path d="M3 6h18v3a9 9 0 0 1-18 0Z"/><path d="M7 6v2.5M17 6v2.5"/><path d="M9 14.5c1.8 1 4.2 1 6 0"/>',
@@ -291,9 +321,8 @@ const IC={
   blob:'<circle cx="12" cy="13" r="6"/><path d="M9.5 12.5h.01M14.5 12.5h.01"/>',
   both:'<path d="M8 20a5 5 0 0 0 5-5c0-1.4-.7-2.8-2.1-3.9S8.4 8.3 8 6.5c-.4 1.8-1.4 3.5-2.9 4.6S3 13.6 3 15a5 5 0 0 0 5 5z"/><circle cx="17" cy="15" r="4"/>',
   sliders:'<path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/>',
-  prev:'<path d="m9 18 6-6-6-6"/>', next:'<path d="m15 18-6-6 6-6"/>',
-  plus:'<path d="M5 12h14M12 5v14"/>',
-  x:'<path d="M18 6 6 18M6 6l12 12"/>',
+  prev:'<path d="m9 18 6-6-6-6"/>', next:'<path d="m15 18-6-6 6-6"/>', go:'<path d="M19 12H5M12 19l-7-7 7-7"/>',
+  plus:'<path d="M5 12h14M12 5v14"/>', x:'<path d="M18 6 6 18M6 6l12 12"/>',
   swap:'<path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/>',
   stop:'<rect x="6" y="6" width="12" height="12" rx="2"/>',
   share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>',
@@ -302,8 +331,7 @@ const IC={
   table:'<path d="M12 3v18"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18"/>',
   trash:'<path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
   baby:'<path d="M9 12h.01M15 12h.01"/><path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5"/><path d="M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1"/>',
-  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
-  check:'<path d="M20 6 9 17l-5-5"/>'
+  palette:'<circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2a10 10 0 0 0 0 20c.9 0 1.7-.7 1.7-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.7 1.7-1.7h2a5.6 5.6 0 0 0 5.4-5.6C22 6 17.5 2 12 2Z"/>'
 };
 const ic=(n,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
 
@@ -316,6 +344,8 @@ const hm=ts=>{const d=new Date(ts);return pad(d.getHours())+':'+pad(d.getMinutes
 const hmm=ms=>{const m=Math.round(Math.max(0,ms)/MIN);return Math.floor(m/60)+':'+pad(m%60)};
 function dur(ms){const m=Math.round(Math.max(0,ms)/MIN);return m<60?m+' דק׳':Math.floor(m/60)+':'+pad(m%60)+' שע׳'}
 function clock(ms){const s=Math.floor(Math.max(0,ms)/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60);return (h?h+':'+pad(m):m)+':'+pad(s%60)}
+function agoN(ts){const m=Math.floor((Date.now()-ts)/MIN);return m<60?String(m):Math.floor(m/60)+':'+pad(m%60)}
+function agoU(ts){return (Date.now()-ts)<HOUR?'דקות':'שעות'}
 function ago(ts){const m=Math.floor((Date.now()-ts)/MIN);if(m<1)return 'עכשיו';return m<60?m+' דק׳':Math.floor(m/60)+':'+pad(m%60)+' שע׳'}
 function day0(ts,add=0){const d=new Date(ts);d.setHours(0,0,0,0);d.setDate(d.getDate()+add);return d.getTime()}
 function at(ts,h){const d=new Date(ts);d.setHours(h,0,0,0);return d.getTime()}
@@ -325,7 +355,7 @@ const dm=ts=>{const d=new Date(ts);return d.getDate()+'.'+(d.getMonth()+1)};
 const toInput=ts=>{const d=new Date(ts);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':'+pad(d.getMinutes())};
 const fromInput=v=>{if(!v)return null;const t=new Date(v).getTime();return isNaN(t)?null:t};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
-const BCOL=['#2f8f8a','#c0567a','#8a6d3b','#5b6bbf'];
+const BCOL=['#4d9be6','#ff7a66','#f2b705','#2fae8c'];
 
 /* ---------- state ---------- */
 const KEY='babylog.v1';
@@ -365,6 +395,7 @@ function sessions(feeds){
   });return out;
 }
 function lastSide(b){const f=E(b).filter(e=>e.t==='feed'&&(e.side==='L'||e.side==='R')).sort((x,y)=>y.start-x.start)[0];return f?f.side:null}
+const nextSideName=b=>{const s=lastSide(b);return s?(s==='L'?'ימין':'שמאל'):''};
 function summary(a,b,bid){
   const ev=E(bid);
   const feeds=ev.filter(e=>e.t==='feed'&&hit(e,a,b)),sleeps=ev.filter(e=>e.t==='sleep'&&hit(e,a,b)),dia=ev.filter(e=>e.t==='diaper'&&hit(e,a,b));
@@ -397,109 +428,126 @@ function age(b){
 function isNight(){const t=S.settings.theme,h=new Date().getHours();return t==='night'||(t==='auto'&&(h>=20||h<6))}
 function applyTheme(){
   const n=isNight();document.documentElement.dataset.theme=n?'night':'day';
-  document.querySelector('meta[name=theme-color]').content=n?'#161513':'#f7f4ee';
+  document.querySelector('meta[name=theme-color]').content=n?'#111215':'#ffffff';
   $('themeBtn').innerHTML=ic(n?'sun':'moon');$('themeBtn').setAttribute('aria-label',n?'מצב יום':'מצב לילה');
 }
 
-/* ---------- render: header, babies ---------- */
+/* ---------- render: header ---------- */
 let view='day',dayOff=0,weekOff=0;
+const sideName=s=>s==='B'?'בקבוק':s==='L'?'הנקה שמאל':'הנקה ימין';
+const nameTag=b=>`<div class="bname"><span class="dot" style="--c:${bcol(b.id)}"></span><bdi>${esc(b.name)}</bdi></div>`;
 function renderHead(){
-  const c=ctx();
-  $('ttl').textContent=!S.babies.length?'בייבי בוס':c.length>1?c.map(b=>b.name).join(' ו'):c[0].name;
-  $('age').textContent=c.length===1?age(c[0]):(S.babies.length>1&&S.babies[0].birth?age(S.babies[0]):'');
   $('setBtn').innerHTML=ic('sliders');
-  const seg=$('babySeg');
+  const who=$('who'),seg=$('babySeg');
+  if(S.babies.length===1){
+    const b=S.babies[0];who.classList.remove('hide');
+    who.innerHTML=`${ic('baby','sm')}<b><bdi>${esc(b.name)}</bdi></b>${age(b)?' · '+age(b):''}`;
+  }else who.classList.add('hide');
   if(S.babies.length>1){
     seg.classList.remove('hide');
     seg.innerHTML=S.babies.map(b=>`<button role="tab" data-a="cur" data-v="${b.id}" class="${S.cur===b.id?'on':''}"><span class="dot" style="--c:${bcol(b.id)}"></span><bdi>${esc(b.name)}</bdi></button>`).join('')+
       `<button role="tab" data-a="cur" data-v="all" class="${S.cur==='all'?'on':''}">שניהם</button>`;
   }else seg.classList.add('hide');
 }
-const nameTag=b=>`<div class="bname"><span class="dot" style="--c:${bcol(b.id)}"></span><bdi>${esc(b.name)}</bdi></div>`;
-const sideName=s=>s==='B'?'בקבוק':s==='L'?'הנקה שמאל':'הנקה ימין';
 
+/* ---------- render: now ---------- */
+function liveBlock(e,b){
+  const multi=many();
+  if(e.t==='feed')return `<div class="live t-feed"><span class="lab">${ic(e.side==='B'?'milk':'heart','sm')}${sideName(e.side)}${multi?' · <bdi>'+esc(b.name)+'</bdi>':''}</span>
+    <b class="tm" data-clock="${e.start}">${clock(Date.now()-e.start)}</b><span class="meta n">התחלה ${hm(e.start)}</span>
+    <div class="acts"><button class="btn" data-a="feedEnd" data-id="${e.id}">${ic('stop','sm')}סיום</button>${e.side!=='B'?`<button class="btn soft" data-a="feedSwitch" data-id="${e.id}">${ic('swap','sm')}החלפת צד</button>`:''}<button class="btn ghost" data-a="cancel" data-id="${e.id}">ביטול</button></div></div>`;
+  return `<div class="live t-sleep"><span class="lab">${ic('moon','sm')}בשינה${multi?' · <bdi>'+esc(b.name)+'</bdi>':''}</span>
+    <b class="tm" data-clock="${e.start}">${clock(Date.now()-e.start)}</b><span class="meta n">נרדם ב-${hm(e.start)}</span>
+    <div class="acts"><button class="btn" data-a="wake" data-id="${e.id}">${ic('sun','sm')}התעוררות</button><button class="btn ghost" data-a="cancel" data-id="${e.id}">ביטול</button></div></div>`;
+}
+function lastOf(b){
+  const ev=E(b),ses=sessions(ev.filter(e=>e.t==='feed'));
+  return{feed:ses[ses.length-1],diaper:ev.filter(e=>e.t==='diaper').sort((x,y)=>y.start-x.start)[0],
+    woke:ev.filter(e=>e.t==='sleep'&&e.end).sort((x,y)=>y.end-x.end)[0]};
+}
 function renderNow(){
   const c=ctx();let h='';
-  if(!c.length){$('now').innerHTML=`<div class="card"><p class="empty" style="padding:8px">כדי להתחיל, מזינים שם ותאריך לידה</p><button class="btn wide" data-a="welcome">הגדרת תינוק</button></div>`;renderActs();return}
-  c.forEach(b=>{
-    const f=live('feed',b.id),s=live('sleep',b.id),ev=E(b.id);
-    if(c.length>1)h+=nameTag(b);
-    if(f)h+=`<div class="live t-feed"><div><span class="lab">${ic(f.side==='B'?'milk':'clock','sm')}${sideName(f.side)}</span><b class="tm" data-clock="${f.start}">${clock(Date.now()-f.start)}</b><span class="meta num">התחלה ${hm(f.start)}</span></div>
-      <div class="acts"><button class="btn" data-a="feedEnd" data-id="${f.id}">${ic('stop','sm')}סיום</button>${f.side!=='B'?`<button class="btn alt" data-a="feedSwitch" data-id="${f.id}">${ic('swap','sm')}החלפת צד</button>`:''}<button class="btn ghost" data-a="cancel" data-id="${f.id}">ביטול</button></div></div>`;
-    if(s)h+=`<div class="live t-sleep"><div><span class="lab">${ic('moon','sm')}בשינה</span><b class="tm" data-clock="${s.start}">${clock(Date.now()-s.start)}</b><span class="meta num">נרדם ב-${hm(s.start)}</span></div>
-      <div class="acts"><button class="btn" data-a="wake" data-id="${s.id}">${ic('sun','sm')}התעוררות</button><button class="btn ghost" data-a="cancel" data-id="${s.id}">ביטול</button></div></div>`;
-    const ses=sessions(ev.filter(e=>e.t==='feed')),lf=ses[ses.length-1];
-    const ld=ev.filter(e=>e.t==='diaper').sort((x,y)=>y.start-x.start)[0];
-    const ls=ev.filter(e=>e.t==='sleep'&&e.end).sort((x,y)=>y.end-x.end)[0];
-    const side=lastSide(b.id),nextSide=side?(side==='L'?'ימין':'שמאל'):'';
-    h+=`<div class="card since">
-      <div><small>האכלה אחרונה</small><b>${f?'עכשיו':lf?ago(lf.start):'—'}</b><span>${lf&&!f?hm(lf.start)+(nextSide?' · הבא '+nextSide:''):' '}</span></div>
-      <div><small>${s?'זמן שינה':'זמן ערות'}</small><b>${s?ago(s.start):ls?ago(ls.end):'—'}</b><span>${s?'מ-'+hm(s.start):ls?'מ-'+hm(ls.end):' '}</span></div>
-      <div><small>חיתול אחרון</small><b>${ld?ago(ld.start):'—'}</b><span>${ld?hm(ld.start):' '}</span></div>
-    </div>`;
-  });
-  $('now').innerHTML=h;renderActs();
+  if(!c.length){$('now').innerHTML='';renderBlocks();return}
+  c.forEach(b=>{const f=live('feed',b.id),s=live('sleep',b.id);if(f)h+=liveBlock(f,b);if(s)h+=liveBlock(s,b)});
+  if(c.length>1){
+    h+=`<div class="mini"><span></span><span class="h">האכלה</span><span class="h">ערות / שינה</span><span class="h">חיתול</span>${c.map(b=>{
+      const L=lastOf(b.id),s=live('sleep',b.id),f=live('feed',b.id);
+      return `<span class="bname" style="margin:0"><span class="dot" style="--c:${bcol(b.id)}"></span><bdi>${esc(b.name)}</bdi></span>
+      <span class="v">${f?'עכשיו':L.feed?ago(L.feed.start):'—'}</span><span class="v">${s?ago(s.start):L.woke?ago(L.woke.end):'—'}</span><span class="v">${L.diaper?ago(L.diaper.start):'—'}</span>`}).join('')}</div>`;
+  }
+  $('now').innerHTML=h;renderBlocks();
 }
-function renderActs(){
-  const c=ctx(),m=c.length>1;
-  const feeding=c.some(b=>live('feed',b.id)),sleeping=c.length&&c.every(b=>live('sleep',b.id));
-  $('aFeed').className='act t-feed'+(feeding?' on':'');
-  $('aFeed').innerHTML=`<span class="ico">${ic('milk','lg')}</span><b>האכלה</b><small>${feeding&&!m?'בהאכלה עכשיו':'הנקה או בקבוק'}</small>`;
-  $('aSleep').className='act t-sleep'+(sleeping?' on':'');
-  $('aSleep').innerHTML=`<span class="ico">${ic(sleeping&&!m?'sun':'moon','lg')}</span><b>${m?'שינה':sleeping?'התעוררות':'נרדם'}</b><small>${m?'לכל תינוק בנפרד':sleeping?'סיום שינה':'מתחיל טיימר'}</small>`;
-  $('aDiaper').innerHTML=`<span class="ico">${ic('diaper','lg')}</span><b>חיתול</b><small>רטוב או קקי</small>`;
+function renderBlocks(){
+  const c=ctx(),m=c.length>1,b=c[0];
+  if(!b){
+    $('aFeed').innerHTML=`${ic('milk')}<b>האכלה</b><small>הנקה או בקבוק</small>`;
+    $('aSleep').innerHTML=`${ic('moon')}<b>שינה</b><small>טיימר</small>`;
+    $('aDiaper').innerHTML=`${ic('diaper')}<b>חיתול</b><small>רטוב או קקי</small>`;return;
+  }
+  const L=lastOf(b.id),f=live('feed',b.id),s=live('sleep',b.id),ns=nextSideName(b.id);
+  if(m)$('aFeed').innerHTML=`${ic('milk')}<b>האכלה</b><small>לכל תינוק בנפרד</small><span class="bn">${c.filter(x=>live('feed',x.id)).length||''}</span><small>${c.some(x=>live('feed',x.id))?'בהאכלה עכשיו':'הנקה או בקבוק'}</small>`;
+  else if(f)$('aFeed').innerHTML=`${ic('milk')}<b>האכלה</b><small>${sideName(f.side)}</small><span class="bn" data-clock="${f.start}">${clock(Date.now()-f.start)}</span><small>בהאכלה עכשיו</small>`;
+  else if(L.feed)$('aFeed').innerHTML=`${ic('milk')}<b>האכלה</b><small>${ns?'הבא: '+ns:'הנקה או בקבוק'}</small><span class="bn">${agoN(L.feed.start)}</span><small>${agoU(L.feed.start)} מההאכלה האחרונה</small>`;
+  else $('aFeed').innerHTML=`${ic('milk')}<b>האכלה</b><small>הנקה או בקבוק</small><span class="bn">—</span><small>עוד לא נרשמה האכלה</small>`;
+  const allSleep=c.every(x=>live('sleep',x.id));
+  if(m)$('aSleep').innerHTML=`${ic('moon')}<b>שינה</b><small>לכל תינוק בנפרד</small>`;
+  else $('aSleep').innerHTML=s?`${ic('sun')}<b>התעוררות</b><small>ישן ${ago(s.start)}</small>`:`${ic('moon')}<b>נרדם</b><small>${L.woke?'ער '+ago(L.woke.end):'מתחיל טיימר'}</small>`;
+  $('aDiaper').innerHTML=`${ic('diaper')}<b>חיתול</b><small>${!m&&L.diaper?'לפני '+ago(L.diaper.start):'רטוב או קקי'}</small>`;
+  $('aSleep').setAttribute('aria-label',allSleep&&!m?'התעוררות':'שינה');
 }
 
-/* ---------- render: the 24h strip ---------- */
+/* ---------- render: strip ---------- */
 function strip(a,b,bid,sm){
   const L=b-a,p=t=>((t-a)/L*100).toFixed(2);let h='';
   E(bid).forEach(e=>{
     if(!hit(e,a,b))return;
     if(e.t==='diaper'){h+=`<i class="d" style="inset-inline-start:${p(e.start)}%"></i>`;return}
     const s=Math.max(e.start,a),en=Math.min(endOf(e),b);
-    const w=Math.max(e.t==='feed'?.3:.2,(en-s)/L*100).toFixed(2);
+    const w=Math.max(e.t==='feed'?.35:.25,(en-s)/L*100).toFixed(2);
     h+=`<i class="${e.t==='sleep'?'s':'f'}" style="inset-inline-start:${p(s)}%;width:${w}%"></i>`;
   });
   const n=Date.now();if(n>=a&&n<b)h+=`<i class="now" style="inset-inline-start:${p(n)}%"></i>`;
   return `<div class="strip${sm?' sm':''}" role="img" aria-label="ציר 24 שעות">${h}</div>`;
 }
 const AXIS='<div class="axis"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>';
-const LEGEND='<div class="legend"><span><i style="--c:var(--sleep)"></i>שינה</span><span><i style="--c:var(--feed-fill)"></i>האכלה</span><span><i style="--c:var(--diaper-fill)"></i>חיתול</span><span><i style="--c:var(--night);box-shadow:inset 0 0 0 1px var(--line2)"></i>לילה 19:00–07:00</span></div>';
+const LEGEND='<div class="legend"><span><i style="--c:var(--sleep-s)"></i>שינה</span><span><i style="--c:var(--feed-s)"></i>האכלה</span><span><i style="--c:var(--diaper-s)"></i>חיתול</span><span><i style="--c:var(--night);box-shadow:inset 0 0 0 1px var(--line2)"></i>לילה 19:00–07:00</span></div>';
 
 /* ---------- render: day ---------- */
 function desc(e){
-  if(e.t==='feed')return{tone:'t-feed',i:e.side==='B'?'milk':'clock',n:sideName(e.side),m:(e.end?dur(e.end-e.start):'עכשיו · '+dur(Date.now()-e.start))+(e.ml?' · '+e.ml+' מ״ל':'')};
-  if(e.t==='sleep')return{tone:'t-sleep',i:'moon',n:'שינה',m:e.end?hm(e.start)+'–'+hm(e.end)+' · '+dur(e.end-e.start):'עכשיו · '+dur(Date.now()-e.start)};
-  return{tone:'t-diaper',i:e.k==='wet'?'drop':e.k==='dirty'?'blob':'both',n:'חיתול · '+({wet:'רטוב',dirty:'קקי',both:'רטוב וקקי'}[e.k]||''),m:''};
+  if(e.t==='feed')return{tone:'t-feed',i:e.side==='B'?'milk':'heart',n:sideName(e.side),m:e.end?dur(e.end-e.start):'עכשיו',s:e.ml?e.ml+' מ״ל':''};
+  if(e.t==='sleep')return{tone:'t-sleep',i:'moon',n:'שינה',m:e.end?dur(e.end-e.start):'עכשיו',s:e.end?'עד '+hm(e.end):''};
+  return{tone:'t-diaper',i:e.k==='wet'?'drop':e.k==='dirty'?'blob':'both',n:{wet:'חיתול רטוב',dirty:'חיתול עם קקי',both:'רטוב וקקי'}[e.k]||'חיתול',m:'',s:''};
 }
-function dayStats(s){
-  return `<div class="big2">
-    <div class="st t-feed"><small>${ic('milk','sm')}זמן אכילה</small><b>${hmm(s.feedMs)}</b><span>${s.feeds} האכלות${s.ml?' · '+s.ml+' מ״ל':''}</span></div>
-    <div class="st t-sleep"><small>${ic('moon','sm')}זמן שינה</small><b>${hmm(s.sleepMs)}</b><span>לילה ${hmm(s.nightMs)} · יום ${hmm(s.dayMs)}</span></div>
+const capH=e=>e.t==='diaper'?48:Math.round(48+Math.min(72,(endOf(e)-e.start)/HOUR*24));
+function dayStats(s,span){
+  return `<div class="duo">
+    <div class="st t-sleep"><small>${ic('moon','sm')}שינה</small><b>${hmm(s.sleepMs)}</b><span>לילה ${hmm(s.nightMs)} · יום ${hmm(s.dayMs)}</span></div>
+    <div class="st t-feed"><small>${ic('milk','sm')}אכילה</small><b>${hmm(s.feedMs)}</b><span>${s.feeds} האכלות${s.ml?' · '+s.ml+' מ״ל':''}</span></div>
   </div>
-  <div class="grid4">
-    <div class="st s"><small>האכלות</small><b>${s.feeds}</b><span>${s.gap?'כל '+hmm(s.gap)+' בממוצע':' '}</span></div>
-    <div class="st s"><small>רצף שינה ארוך</small><b>${hmm(s.longest)}</b><span>${s.naps} פרקי שינה</span></div>
-    <div class="st s"><small>חיתולים</small><b>${s.diapers}</b><span>${s.wet} רטוב · ${s.dirty} קקי</span></div>
-    <div class="st s"><small>זמן ערות</small><b>${hmm(Math.max(0,(s.span||0)-s.sleepMs))}</b><span>מתחילת היום</span></div>
+  <div class="quad">
+    <div class="st"><small>רצף שינה ארוך</small><b>${hmm(s.longest)}</b><span>${s.naps} פרקי שינה</span></div>
+    <div class="st"><small>בין האכלות</small><b>${s.gap?hmm(s.gap):'—'}</b><span>בממוצע</span></div>
+    <div class="st"><small>חיתולים</small><b>${s.diapers}</b><span>${s.wet} רטוב · ${s.dirty} קקי</span></div>
+    <div class="st"><small>זמן ערות</small><b>${hmm(Math.max(0,span-s.sleepMs))}</b><span>מתחילת היום</span></div>
   </div>`;
 }
 function renderDay(){
   const a=day0(Date.now(),dayOff),b=day0(a,1),d=new Date(a),c=ctx();
+  if(!c.length){$('day').innerHTML='';return}
   const ttl=dayOff===0?'היום':dayOff===-1?'אתמול':'יום '+DAYS[d.getDay()];
-  let h=`<div class="ph"><button class="ib" data-a="dprev" aria-label="יום קודם">${ic('prev')}</button><h2>${ttl}<small class="num">${DAYS[d.getDay()]} ${dm(a)}</small></h2><button class="ib" data-a="dnext" aria-label="יום הבא" ${dayOff>=0?'disabled':''}>${ic('next')}</button></div><div class="stack">`;
+  let h=`<div class="ph"><button class="ib" data-a="dprev" aria-label="יום קודם">${ic('prev')}</button><h2>${ttl}<small class="n">${DAYS[d.getDay()]} ${dm(a)}</small></h2><button class="ib" data-a="dnext" aria-label="יום הבא" ${dayOff>=0?'disabled':''}>${ic('next')}</button></div><div class="stack">`;
   const span=Math.min(b,Date.now())-a;
   c.forEach(bb=>{
-    const s=summary(a,b,bb.id);s.span=span;
     if(c.length>1)h+=nameTag(bb);
-    h+=dayStats(s);
+    h+=dayStats(summary(a,b,bb.id),span);
     h+=`<div class="card"><h3>24 השעות</h3>${strip(a,b,bb.id)}${AXIS}${c.length===1?LEGEND:''}</div>`;
   });
   if(c.length>1)h+=`<div class="card">${LEGEND}</div>`;
   const items=S.events.filter(e=>!e.x&&c.some(x=>x.id===e.b)&&hit(e,a,b)).sort((x,y)=>y.start-x.start);
-  h+=`<div class="card"><h3>רישומים</h3>`;
-  h+=items.length?`<div class="tl">${items.map(e=>{const q=desc(e);return `<button class="it ${q.tone}" data-a="edit" data-id="${e.id}"><span class="t">${hm(e.start)}${e.start<a?'<small>אתמול</small>':''}</span><span class="ic">${ic(q.i)}</span><span><b>${esc(q.n)}${c.length>1?`<span class="dot" style="--c:${bcol(e.b)}"></span><bdi style="font-weight:400;color:var(--ink2)">${esc(baby(e.b)?.name||'')}</bdi>`:''}</b>${q.m||e.note?`<span class="m">${q.m}${e.note?(q.m?' · ':'')+esc(e.note):''}</span>`:''}</span></button>`}).join('')}</div>`:`<p class="empty">אין רישומים ביום הזה</p>`;
-  h+=`<div class="addrow"><button class="btn ghost" data-a="manual">${ic('plus','sm')}הוספה ידנית</button></div></div></div>`;
+  h+=`<div class="card"><h3>מה היה</h3>`;
+  h+=items.length?`<div class="tl">${items.map(e=>{const q=desc(e);return `<button class="ev ${q.tone}" data-a="edit" data-id="${e.id}"><span class="t">${hm(e.start)}${e.start<a?'<small>אתמול</small>':''}</span>
+    <span class="cap" style="min-height:${capH(e)}px"><b>${ic(q.i,'sm')}${esc(q.n)}${c.length>1?`<span class="dot" style="--c:${bcol(e.b)}"></span>`:''}</b><span class="m">${q.m}${q.s||e.note?`<small>${[q.s,e.note?esc(e.note):''].filter(Boolean).join(' · ')}</small>`:''}</span></span></button>`}).join('')}</div>`:`<p class="empty">עוד אין רישומים ביום הזה</p>`;
+  h+=`<div class="add"><button class="btn line" data-a="manual">${ic('plus','sm')}הוספה ידנית</button></div></div></div>`;
   $('day').innerHTML=h;
 }
 
@@ -511,32 +559,31 @@ function weekStats(ws,bid){
   const avg=k=>used.reduce((t,s)=>t+s[k],0)/n;
   return{days,n:used.length,sleep:avg('sleepMs'),feed:avg('feedMs'),feeds:avg('feeds'),diapers:avg('diapers'),night:avg('nightMs'),longest:Math.max(0,...days.map(s=>s.longest))};
 }
+const f1=x=>x.toFixed(1).replace(/\.0$/,'');
 function renderWeek(){
   const t0=day0(Date.now()),ws=day0(t0,-new Date(t0).getDay()+weekOff*7),we=day0(ws,6),c=ctx();
-  let h=`<div class="ph"><button class="ib" data-a="wprev" aria-label="שבוע קודם">${ic('prev')}</button><h2>${weekOff===0?'השבוע':weekOff===-1?'שבוע שעבר':'שבוע'}<small class="num">${dm(ws)}–${dm(we)}</small></h2><button class="ib" data-a="wnext" aria-label="שבוע הבא" ${weekOff>=0?'disabled':''}>${ic('next')}</button></div><div class="stack">`;
+  if(!c.length){$('week').innerHTML='';return}
+  let h=`<div class="ph"><button class="ib" data-a="wprev" aria-label="שבוע קודם">${ic('prev')}</button><h2>${weekOff===0?'השבוע':weekOff===-1?'שבוע שעבר':'שבוע'}<small class="n">${dm(ws)}–${dm(we)}</small></h2><button class="ib" data-a="wnext" aria-label="שבוע הבא" ${weekOff>=0?'disabled':''}>${ic('next')}</button></div><div class="stack">`;
   c.forEach(bb=>{
     const W=weekStats(ws,bb.id),P=weekStats(day0(ws,-7),bb.id);
+    const cmp=(k,ms)=>{if(!P.n||!W.n)return 'אין שבוע קודם להשוואה';const d=W[k]-P[k];if(Math.abs(d)<(ms?5*MIN:.1))return 'כמו בשבוע שעבר';return `<bdi dir="ltr">${d>0?'+':'−'}${ms?hmm(Math.abs(d)):f1(Math.abs(d))}</bdi> מול שבוע שעבר`};
     if(c.length>1)h+=nameTag(bb);
-    const cmp=(k,ms)=>(!P.n||!W.n)?'אין שבוע קודם להשוואה':(()=>{const d=W[k]-P[k];if(Math.abs(d)<(ms?5*MIN:.1))return 'כמו בשבוע שעבר';const v=ms?hmm(Math.abs(d)):Math.abs(d).toFixed(1).replace(/\.0$/,'');return `<bdi dir="ltr">${d>0?'+':'−'}${v}</bdi> מול שבוע שעבר`})();
-    h+=`<div class="big2">
-      <div class="st t-sleep"><small>${ic('moon','sm')}שינה ביום, ממוצע</small><b>${hmm(W.sleep)}</b><span>${cmp('sleep',1)}</span></div>
-      <div class="st t-feed"><small>${ic('milk','sm')}אכילה ביום, ממוצע</small><b>${hmm(W.feed)}</b><span>${cmp('feed',1)}</span></div>
-    </div>
-    <div class="grid4">
-      <div class="st s"><small>האכלות ביום</small><b>${W.feeds.toFixed(1).replace(/\.0$/,'')}</b><span>${cmp('feeds')}</span></div>
-      <div class="st s"><small>שינת לילה</small><b>${hmm(W.night)}</b><span>ממוצע ללילה</span></div>
-      <div class="st s"><small>רצף ארוך בשבוע</small><b>${hmm(W.longest)}</b><span>הכי ארוך</span></div>
-      <div class="st s"><small>חיתולים ביום</small><b>${W.diapers.toFixed(1).replace(/\.0$/,'')}</b><span>${W.n} ימים עם נתונים</span></div>
-    </div>`;
-    h+=`<div class="card"><h3>מפת שינה</h3><div class="wmap">${W.days.map((s,i)=>{const a=s.a;return `<button class="wrow${s.fut?' fut':''}${a===t0?' today':''}" data-a="gotoDay" data-v="${Math.round((a-t0)/DAYMS)}"><span class="wl"><b>${DS[i]}</b><span class="num">${dm(a)}</span></span>${strip(a,day0(a,1),bb.id,true)}</button>`}).join('')}</div>
-      <div style="padding-inline-start:52px">${AXIS}</div>${c.length===1?LEGEND:''}</div>`;
+    h+=`<div class="duo">
+      <div class="st t-sleep"><small>${ic('moon','sm')}שינה ביום</small><b>${hmm(W.sleep)}</b><span>${cmp('sleep',1)}</span></div>
+      <div class="st t-feed"><small>${ic('milk','sm')}אכילה ביום</small><b>${hmm(W.feed)}</b><span>${cmp('feed',1)}</span></div></div>
+    <div class="quad">
+      <div class="st"><small>האכלות ביום</small><b>${f1(W.feeds)}</b><span>${cmp('feeds')}</span></div>
+      <div class="st"><small>שינת לילה</small><b>${hmm(W.night)}</b><span>ממוצע ללילה</span></div>
+      <div class="st"><small>רצף הכי ארוך</small><b>${hmm(W.longest)}</b><span>השבוע</span></div>
+      <div class="st"><small>חיתולים ביום</small><b>${f1(W.diapers)}</b><span>${W.n} ימים עם נתונים</span></div></div>`;
+    h+=`<div class="card"><h3>מפת השינה</h3><div class="wmap">${W.days.map((s,i)=>`<button class="wrow${s.fut?' fut':''}${s.a===t0?' today':''}" data-a="gotoDay" data-v="${Math.round((s.a-t0)/DAYMS)}"><span class="wl"><b>${DS[i]}</b><span class="n">${dm(s.a)}</span></span>${strip(s.a,day0(s.a,1),bb.id,true)}</button>`).join('')}</div>
+      <div style="padding-inline-start:58px">${AXIS}</div>${c.length===1?LEGEND:''}</div>`;
     const mx=Math.max(HOUR,...W.days.map(s=>s.sleepMs));
     h+=`<div class="card"><h3>שעות שינה לפי יום</h3><div class="bars">${W.days.map((s,i)=>`<div class="bar${s.a===t0?' cur':''}"><span class="v">${s.any?hmm(s.sleepMs):''}</span><div class="col"><i style="height:${(s.sleepMs/mx*100).toFixed(1)}%"></i></div><span class="l">${DS[i]}</span></div>`).join('')}</div></div>`;
     h+=`<div class="card"><h3>פירוט</h3><table><thead><tr><th>יום</th><th>האכלות</th><th>אכילה</th><th>שינה</th><th>חיתולים</th></tr></thead><tbody>${W.days.filter(s=>!s.fut).map(s=>`<tr><td>${DS[new Date(s.a).getDay()]} ${dm(s.a)}</td><td>${s.any?s.feeds:'—'}</td><td>${s.any?hmm(s.feedMs):'—'}</td><td>${s.any?hmm(s.sleepMs):'—'}</td><td>${s.any?s.diapers:'—'}</td></tr>`).join('')}</tbody></table></div>`;
   });
   if(c.length>1)h+=`<div class="card">${LEGEND}</div>`;
-  h+='</div>';
-  $('week').innerHTML=h;
+  $('week').innerHTML=h+'</div>';
 }
 
 function render(){
@@ -559,40 +606,38 @@ function toast(msg,undo){
 $('toastU').onclick=()=>{if(undoFn)undoFn();undoFn=null;$('toast').classList.remove('on')};
 
 /* ---------- actions ---------- */
-function needBaby(){if(!S.babies.length){welcome();return true}return false}
+function needBaby(){if(!S.babies.length){onboarding();return true}return false}
+const who=bid=>many()?baby(bid).name+': ':'';
 function startFeed(bid,side){
   const before=snap(),now=Date.now();const l=live('feed',bid);if(l){l.end=now;put(l)}
   const sl=live('sleep',bid);if(sl){sl.end=now;put(sl)}
   put({id:uid(),b:bid,t:'feed',start:now,side});
-  commit((many()?baby(bid).name+': ':'')+sideName(side)+' התחילה'+(sl?' · השינה הסתיימה':''),before);
+  commit(who(bid)+sideName(side)+' התחילה'+(sl?' · השינה הסתיימה':''),before);
 }
 function startSleep(bid){
   const before=snap(),now=Date.now();
   const f=live('feed',bid);if(f){f.end=now;put(f)}
   put({id:uid(),b:bid,t:'sleep',start:now});
-  commit((many()?baby(bid).name+': ':'')+'שינה התחילה'+(f?' · ההאכלה הסתיימה':''),before);
+  commit(who(bid)+'לילה טוב, השינה התחילה'+(f?' · ההאכלה הסתיימה':''),before);
 }
 function wake(id){
   const e=S.events.find(x=>x.id===id);if(!e)return;const before=snap();
-  e.end=Date.now();put(e);commit('שינה של '+dur(e.end-e.start),before);
+  e.end=Date.now();put(e);commit('בוקר טוב, ישן '+dur(e.end-e.start),before);
 }
 function logDiaper(bid,k){
   const before=snap();put({id:uid(),b:bid,t:'diaper',start:Date.now(),k});
-  commit((many()?baby(bid).name+': ':'')+'חיתול '+({wet:'רטוב',dirty:'קקי',both:'רטוב וקקי'}[k])+' נרשם',before);
+  commit(who(bid)+({wet:'חיתול רטוב',dirty:'חיתול עם קקי',both:'רטוב וקקי'}[k])+' נרשם',before);
 }
 function feedSheet(){
-  const c=ctx();
-  let h=shHead('האכלה','הבחירה מתחילה טיימר');
+  const c=ctx();let h=shHead('האכלה','בחירה מתחילה טיימר');
   c.forEach(b=>{
     const side=lastSide(b.id),rec=side?(side==='L'?'R':'L'):null;
     h+=`<div class="grp">${c.length>1?nameTag(b):''}<div class="opts t-feed">
-      <button class="opt${rec==='R'?' rec':''}" data-a="startFeed" data-b="${b.id}" data-v="R">ימין<small>${rec==='R'?'מומלץ הפעם':'הנקה'}</small></button>
-      <button class="opt${rec==='L'?' rec':''}" data-a="startFeed" data-b="${b.id}" data-v="L">שמאל<small>${rec==='L'?'מומלץ הפעם':'הנקה'}</small></button>
-      <button class="opt" data-a="startFeed" data-b="${b.id}" data-v="B">${ic('milk')}<span>בקבוק</span></button>
-    </div></div>`;
+      <button class="opt${rec==='R'?' rec':''}" data-a="startFeed" data-b="${b.id}" data-v="R">${ic('heart')}<span>ימין</span><small>${rec==='R'?'מומלץ הפעם':'הנקה'}</small></button>
+      <button class="opt${rec==='L'?' rec':''}" data-a="startFeed" data-b="${b.id}" data-v="L">${ic('heart')}<span>שמאל</span><small>${rec==='L'?'מומלץ הפעם':'הנקה'}</small></button>
+      <button class="opt" data-a="startFeed" data-b="${b.id}" data-v="B">${ic('milk')}<span>בקבוק</span><small>מ״ל בסוף</small></button></div></div>`;
   });
-  h+=`<button class="btn ghost wide" data-a="manual" data-t="feed">${ic('plus','sm')}רישום האכלה שכבר הייתה</button>`;
-  sheet('feed',h);
+  sheet('feed',h+`<button class="btn line wide" data-a="manual" data-t="feed">${ic('plus','sm')}רישום האכלה שכבר הייתה</button>`);
 }
 function diaperSheet(){
   const c=ctx();let h=shHead('חיתול',c.length>1?'אפשר לרשום לשניהם לפני סגירה':'נרשם לשעה הנוכחית');
@@ -600,15 +645,13 @@ function diaperSheet(){
     <button class="opt" data-a="logDiaper" data-b="${b.id}" data-v="wet">${ic('drop')}<span>רטוב</span></button>
     <button class="opt" data-a="logDiaper" data-b="${b.id}" data-v="dirty">${ic('blob')}<span>קקי</span></button>
     <button class="opt" data-a="logDiaper" data-b="${b.id}" data-v="both">${ic('both')}<span>שניהם</span></button></div></div>`});
-  h+=`<button class="btn ghost wide" data-a="manual" data-t="diaper">${ic('plus','sm')}רישום חיתול בשעה אחרת</button>`;
-  sheet('diaper',h);
+  sheet('diaper',h+`<button class="btn line wide" data-a="manual" data-t="diaper">${ic('plus','sm')}רישום בשעה אחרת</button>`);
 }
 function sleepSheet(){
   const c=ctx();let h=shHead('שינה');
   c.forEach(b=>{const s=live('sleep',b.id);h+=`<div class="grp">${nameTag(b)}<div class="opts t-sleep" style="grid-template-columns:1fr">
-    ${s?`<button class="opt" data-a="wake" data-id="${s.id}">${ic('sun')}<span>התעוררות</span><small>ישן ${ago(s.start)}</small></button>`:`<button class="opt" data-a="startSleep" data-b="${b.id}">${ic('moon')}<span>נרדם עכשיו</span></button>`}</div></div>`});
-  h+=`<button class="btn ghost wide" data-a="manual" data-t="sleep">${ic('plus','sm')}רישום שינה שכבר הייתה</button>`;
-  sheet('sleep',h);
+    ${s?`<button class="opt rec" data-a="wake" data-id="${s.id}">${ic('sun')}<span>התעוררות</span><small>ישן ${ago(s.start)}</small></button>`:`<button class="opt" data-a="startSleep" data-b="${b.id}">${ic('moon')}<span>נרדם עכשיו</span></button>`}</div></div>`});
+  sheet('sleep',h+`<button class="btn line wide" data-a="manual" data-t="sleep">${ic('plus','sm')}רישום שינה שכבר הייתה</button>`);
 }
 let mlFor=null;
 function mlSheet(e){
@@ -616,14 +659,14 @@ function mlSheet(e){
   sheet('ml',shHead('כמה אכל','בקבוק של '+dur(e.end-e.start))+
     `<div class="mls">${[30,60,90,120,150,180,210,240].map(v=>`<button data-a="mlSet" data-v="${v}">${v}</button>`).join('')}</div>
     <label class="field"><span>כמות אחרת במ״ל</span><input type="number" inputmode="numeric" id="mlIn" min="0" max="500" value="${e.ml||''}"></label>
-    <div class="brow"><button class="btn" data-a="mlSave">שמירה</button><button class="btn alt" data-a="close">דילוג</button></div>`);
+    <div class="brow"><button class="btn" data-a="mlSave">שמירה</button><button class="btn line" data-a="close">דילוג</button></div>`);
 }
 
 /* ---------- edit ---------- */
 let ed=null,edNew=false;
 function editSheet(e,isNew){
   ed=Object.assign({},e);edNew=isNew;
-  sheet('edit',shHead(isNew?'הוספה ידנית':'עריכת רישום')+`<div id="edF"></div><p class="err" id="edErr" role="alert"></p>
+  sheet('edit',shHead(isNew?'הוספה ידנית':'עריכה')+`<div id="edF"></div><p class="err" id="edErr" role="alert"></p>
     <div class="brow"><button class="btn" data-a="edSave">שמירה</button>${isNew?'':`<button class="btn danger" data-a="edDel">${ic('trash','sm')}מחיקה</button>`}</div>`);
   edFields();
 }
@@ -631,7 +674,7 @@ function segHtml(a,cur,opts){return `<div class="seg">${opts.map(([v,l])=>`<butt
 function edFields(){
   const e=ed;let h='';
   if(S.babies.length>1)h+=`<div class="field"><span>תינוק</span>${segHtml('edB',e.b,S.babies.map(b=>[b.id,`<span class="dot" style="--c:${bcol(b.id)}"></span><bdi>${esc(b.name)}</bdi>`]))}</div>`;
-  if(edNew)h+=`<div class="field"><span>סוג</span>${segHtml('edT',e.t,[['feed','האכלה'],['sleep','שינה'],['diaper','חיתול']])}</div>`;
+  if(edNew)h+=`<div class="field"><span>מה</span>${segHtml('edT',e.t,[['feed','האכלה'],['sleep','שינה'],['diaper','חיתול']])}</div>`;
   if(e.t==='feed')h+=`<div class="field"><span>איך</span>${segHtml('edSide',e.side,[['R','ימין'],['L','שמאל'],['B','בקבוק']])}</div>`;
   if(e.t==='diaper')h+=`<div class="field"><span>מה היה</span>${segHtml('edK',e.k,[['wet','רטוב'],['dirty','קקי'],['both','שניהם']])}</div>`;
   if(e.t==='diaper')h+=`<label class="field"><span>שעה</span><input type="datetime-local" id="edS" value="${toInput(e.start)}"></label>`;
@@ -667,48 +710,64 @@ function newEvent(t){
   return{id:uid(),b:bid,t:'feed',start:now-15*MIN,end:now,side:lastSide(bid)==='L'?'R':'L'};
 }
 
-/* ---------- settings, babies ---------- */
-let draft=[];
-function babyForm(title,sub){
-  return shHead(title,sub)+`<div id="bForm">${draft.map((b,i)=>`<div class="babyed"><div class="hd"><span>${draft.length>1?'תינוק '+(i+1):'פרטי התינוק'}</span>${draft.length>1?`<button class="btn ghost" data-a="bRemove" data-v="${i}">הסרה</button>`:''}</div>
-    <label class="field"><span>שם</span><input data-bi="${i}" data-k="name" value="${esc(b.name)}" maxlength="24" autocomplete="off"></label>
-    <label class="field"><span>תאריך לידה</span><input type="date" data-bi="${i}" data-k="birth" value="${esc(b.birth||'')}"></label></div>`).join('')}</div>
-    <button class="btn ghost wide" data-a="bAdd">${ic('plus','sm')}${draft.length===1?'תאומים? הוספת תינוק נוסף':'הוספת תינוק'}</button>
-    <p class="err" id="bErr" role="alert"></p>
-    <div class="brow"><button class="btn" data-a="bSave">שמירה</button></div>`;
+/* ---------- onboarding / babies ---------- */
+let draft=null;
+function onboarding(){
+  const first=!S.babies.length;
+  draft={twins:S.babies.length>1,birth:(S.babies[0]&&S.babies[0].birth)||'',names:S.babies.length?S.babies.map(b=>({id:b.id,name:b.name})):[{id:uid(),name:''}]};
+  if(draft.names.length<2)draft.names.push({id:uid(),name:''});
+  paintOnb(first);$('onb').classList.add('on');$('onb').setAttribute('aria-hidden','false');
+  setTimeout(()=>{const i=$('nm0');if(i&&!i.value)i.focus()},350);
 }
-function welcome(){
-  draft=S.babies.length?S.babies.map(b=>({...b})):[{id:uid(),name:'',birth:''}];
-  sheet('babies',babyForm('הגדרת תינוק','הנתונים נשמרים רק במכשיר הזה'));
+function paintOnb(first){
+  const n=draft.names,tw=draft.twins;
+  $('onbBody').innerHTML=`${first?'':`<button class="ib close" data-a="onbClose" aria-label="סגירה">${ic('x')}</button>`}
+    <h1 class="wm">Baby<br>Boss</h1>
+    <div class="bars5" aria-hidden="true"><i style="flex:3;background:var(--sleep)"></i><i style="flex:1;background:var(--feed)"></i><i style="flex:2;background:var(--sleep)"></i><i style="flex:.6;background:var(--diaper)"></i><i style="flex:1;background:var(--feed)"></i></div>
+    <h2>${first?'מי הבוס החדש בבית?':(tw?'הבוסים':'הבוס')}</h2>
+    <p class="lead">${first?'שם ותאריך לידה, וזהו. אפשר לשנות אחר כך':'שמות ותאריך לידה'}</p>
+    <label for="nm0">${tw?'שם התאום הראשון':'שם התינוק'}</label>
+    <input class="big" id="nm0" data-ni="0" value="${esc(n[0].name)}" maxlength="24" autocomplete="off" enterkeyhint="next">
+    ${tw?`<label for="nm1">שם התאום השני</label><input class="big" id="nm1" data-ni="1" value="${esc(n[1].name)}" maxlength="24" autocomplete="off">`:''}
+    <label for="bd">תאריך לידה</label>
+    <input class="soft" type="date" id="bd" value="${esc(draft.birth)}" max="${new Date().toISOString().slice(0,10)}">
+    <button class="tw" role="switch" aria-checked="${tw}" data-a="twins"><span>תאומים</span><span class="sw"></span></button>
+    <p class="err" id="onbErr" role="alert"></p>
+    <div class="spacer"></div>
+    <button class="go" data-a="onbSave"><span>${first?'מתחילים':'שמירה'}</span>${ic('go')}</button>
+    <p class="priv">הנתונים נשמרים רק בטלפון הזה</p>`;
 }
-function readDraft(){document.querySelectorAll('#bForm [data-bi]').forEach(inp=>{draft[+inp.dataset.bi][inp.dataset.k]=inp.value.trim()})}
-function bSave(){
-  readDraft();
-  if(draft.some(b=>!b.name)){$('bErr').textContent='חסר שם';return}
-  const removed=S.babies.filter(b=>!draft.some(d=>d.id===b.id));
-  const lost=removed.reduce((n,b)=>n+E(b.id).length,0);
+function readOnb(){
+  document.querySelectorAll('#onbBody [data-ni]').forEach(i=>{draft.names[+i.dataset.ni].name=i.value.trim()});
+  if($('bd'))draft.birth=$('bd').value;
+}
+function closeOnb(){$('onb').classList.remove('on');$('onb').setAttribute('aria-hidden','true')}
+function onbSave(){
+  readOnb();
+  const names=draft.twins?draft.names.slice(0,2):draft.names.slice(0,1);
+  if(names.some(x=>!x.name)){$('onbErr').textContent=draft.twins?'חסר שם לאחד התאומים':'חסר שם';return}
+  const removed=S.babies.filter(b=>!names.some(x=>x.id===b.id));
+  const lost=removed.reduce((t,b)=>t+E(b.id).length,0);
   if(lost&&!confirm(`להסיר את ${removed.map(b=>b.name).join(' ו')} ואת ${lost} הרישומים? אי אפשר לבטל את זה`))return;
   removed.forEach(b=>{S.events=S.events.filter(e=>e.b!==b.id)});
-  S.babies=draft.map(b=>({id:b.id,name:b.name,birth:b.birth||''}));
-  if(S.babies.length>1&&!removed.length&&S.babies.length>((S._n)||1))S.cur='all';
-  S._n=S.babies.length;
-  fixCur(S);save();closeSheet();render();
+  const wasOne=S.babies.length<2;
+  S.babies=names.map(x=>({id:x.id,name:x.name,birth:draft.birth||''}));
+  if(S.babies.length>1&&wasOne)S.cur='all';
+  fixCur(S);save();closeOnb();render();
 }
 function settingsSheet(){
   const t=S.settings.theme;
   sheet('settings',shHead('הגדרות')+`
-    <div class="list">
-      <button class="li" data-a="welcome">${ic('baby')}<span>שמות ותאריכי לידה</span><small>${S.babies.map(b=>esc(b.name)).join(', ')}</small></button>
-    </div>
+    <div class="list"><button class="li" data-a="babies"><span class="ic">${ic('baby')}</span><span>${S.babies.length>1?'התאומים':'התינוק'}</span><small>${S.babies.map(b=>esc(b.name)).join(' ו')}</small></button></div>
     <div class="field"><span>תצוגה</span>${segHtml('theme',t,[['auto','לפי השעה'],['day','יום'],['night','לילה']])}</div>
     <div class="sep"></div>
     <div class="list">
-      <button class="li" data-a="shareDay">${ic('share')}<span>שיתוף סיכום היום</span><small>טקסט לוואטסאפ</small></button>
-      <button class="li" data-a="exportJson">${ic('down')}<span>גיבוי</span><small>קובץ JSON</small></button>
-      <button class="li" data-a="import">${ic('up')}<span>מיזוג מגיבוי</span><small>מהמכשיר השני</small></button>
-      <button class="li" data-a="exportCsv">${ic('table')}<span>ייצוא לאקסל</span><small>CSV לרופא או לטיפת חלב</small></button>
+      <button class="li" data-a="shareDay"><span class="ic">${ic('share')}</span><span>שיתוף סיכום היום</span><small>לוואטסאפ</small></button>
+      <button class="li" data-a="exportJson"><span class="ic">${ic('down')}</span><span>גיבוי</span><small>קובץ JSON</small></button>
+      <button class="li" data-a="import"><span class="ic">${ic('up')}</span><span>מיזוג מגיבוי</span><small>מהטלפון השני</small></button>
+      <button class="li" data-a="exportCsv"><span class="ic">${ic('table')}</span><span>ייצוא לאקסל</span><small>לרופא או לטיפת חלב</small></button>
     </div>
-    <p class="note">הנתונים נשמרים רק בדפדפן של המכשיר הזה. כדי לעבוד משני טלפונים, שולחים גיבוי מטלפון אחד וממזגים אותו בשני. רישומים זהים לא יוכפלו.</p>
+    <p class="note">הנתונים נשמרים רק בדפדפן של הטלפון הזה. כדי לעבוד משני טלפונים, שולחים גיבוי מאחד וממזגים בשני. רישומים זהים לא יוכפלו.</p>
     <div class="sep"></div>
     <button class="btn danger wide" data-a="wipe">${ic('trash','sm')}מחיקת כל הרישומים</button>`);
 }
@@ -721,7 +780,7 @@ async function deliver(name,text,type){
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
   setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);
 }
-function exportJson(){deliver('baby-boss-'+today()+'.json',JSON.stringify({app:'baby-log',v:1,exported:Date.now(),babies:S.babies,events:S.events}),'application/json')}
+function exportJson(){deliver('baby-boss-'+today()+'.json',JSON.stringify({app:'baby-boss',v:1,exported:Date.now(),babies:S.babies,events:S.events}),'application/json')}
 function exportCsv(){
   const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
   const rows=[['תינוק','סוג','פירוט','התחלה','סיום','דקות','מ״ל','הערה']];
@@ -737,12 +796,12 @@ function merge(d){
   const map=new Map(S.events.map(e=>[e.id,e]));let add=0,upd=0;
   inc.forEach(e=>{if(!e||typeof e!=='object'||!e.id||!e.t||!e.start)return;const c=map.get(e.id);if(!c){map.set(e.id,e);add++}else if((e.u||0)>(c.u||0)){map.set(e.id,e);upd++}});
   if(Array.isArray(d.babies))d.babies.forEach(b=>{if(b&&b.id&&b.name&&!S.babies.some(x=>x.id===b.id))S.babies.push({id:b.id,name:b.name,birth:b.birth||''})});
-  S.events=[...map.values()];S._n=S.babies.length;fixCur(S);
+  S.events=[...map.values()];fixCur(S);
   commit(`מוזג: ${add} חדשים, ${upd} עודכנו`,before);
 }
 $('imp').addEventListener('change',e=>{
   const f=e.target.files[0];if(!f)return;const r=new FileReader();
-  r.onload=()=>{try{merge(JSON.parse(r.result));closeSheet()}catch(x){toast('הקובץ לא נראה כמו גיבוי של היומן')}e.target.value=''};
+  r.onload=()=>{try{merge(JSON.parse(r.result));closeSheet();closeOnb()}catch(x){toast('הקובץ לא נראה כמו גיבוי של Baby Boss')}e.target.value=''};
   r.readAsText(f);
 });
 function dayText(){
@@ -757,10 +816,7 @@ async function shareDay(){
 }
 
 /* ---------- events ---------- */
-document.addEventListener('input',e=>{
-  if(e.target.matches('#bForm [data-bi]'))draft[+e.target.dataset.bi][e.target.dataset.k]=e.target.value;
-});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheetKind)closeSheet()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(sheetKind)closeSheet();else if($('onb').classList.contains('on')&&S.babies.length)closeOnb()}});
 $('themeBtn').addEventListener('click',()=>{S.settings.theme=isNight()?'day':'night';save();render()});
 document.addEventListener('click',ev=>{
   const t=ev.target.closest('[data-a]');if(!t)return;
@@ -777,8 +833,7 @@ document.addEventListener('click',ev=>{
     case 'gotoDay':dayOff=+v;view='day';render();scrollTo({top:$('day').offsetTop-16});break;
     case 'feed':if(!needBaby())feedSheet();break;
     case 'startFeed':closeSheet();startFeed(bid,v);break;
-    case 'sleep':{if(needBaby())break;const c=ctx();
-      if(c.length>1){sleepSheet();break}
+    case 'sleep':{if(needBaby())break;const c=ctx();if(c.length>1){sleepSheet();break}
       const s=live('sleep',c[0].id);s?wake(s.id):startSleep(c[0].id);break}
     case 'startSleep':startSleep(bid);if(sheetKind==='sleep')sleepSheet();break;
     case 'wake':wake(id);if(sheetKind==='sleep')sleepSheet();break;
@@ -797,11 +852,11 @@ document.addEventListener('click',ev=>{
     case 'edK':readEd();ed.k=v;edFields();break;
     case 'edSave':edSave();break;
     case 'edDel':{const e=S.events.find(x=>x.id===ed.id);if(!e)break;const before=snap();e.x=1;put(e);closeSheet();commit('נמחק',before);break}
-    case 'settings':if(!S.babies.length)welcome();else settingsSheet();break;
-    case 'welcome':welcome();break;
-    case 'bAdd':readDraft();draft.push({id:uid(),name:'',birth:draft[0]?draft[0].birth:''});sheet('babies',babyForm('הגדרת תינוקות','הנתונים נשמרים רק במכשיר הזה'));break;
-    case 'bRemove':readDraft();draft.splice(+v,1);sheet('babies',babyForm(draft.length>1?'הגדרת תינוקות':'הגדרת תינוק','הנתונים נשמרים רק במכשיר הזה'));break;
-    case 'bSave':bSave();break;
+    case 'settings':if(!S.babies.length)onboarding();else settingsSheet();break;
+    case 'babies':closeSheet();onboarding();break;
+    case 'twins':readOnb();draft.twins=!draft.twins;paintOnb(!S.babies.length);if(draft.twins)setTimeout(()=>$('nm1')&&!$('nm1').value&&$('nm1').focus(),50);break;
+    case 'onbSave':onbSave();break;
+    case 'onbClose':closeOnb();break;
     case 'theme':S.settings.theme=v;save();applyTheme();settingsSheet();break;
     case 'shareDay':shareDay();break;
     case 'exportJson':exportJson();break;
@@ -811,15 +866,16 @@ document.addEventListener('click',ev=>{
       if(confirm(`למחוק ${n} רישומים? מומלץ לגבות קודם. אי אפשר לבטל את זה`)){S.events=[];save();closeSheet();render();toast('כל הרישומים נמחקו')}break}
   }
 });
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('#onbBody input')){e.preventDefault();onbSave()}});
 
 /* ---------- clock ---------- */
 setInterval(()=>{document.querySelectorAll('[data-clock]').forEach(el=>{el.textContent=clock(Date.now()-(+el.dataset.clock))})},1000);
-setInterval(()=>{if(!sheetKind||sheetKind!=='edit')render()},30000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){S=load();render()}});
+setInterval(()=>{if(sheetKind!=='edit'&&!$('onb').classList.contains('on'))render()},30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('onb').classList.contains('on')){S=load();render()}});
 window.addEventListener('storage',e=>{if(e.key===KEY){S=load();render()}});
 
 render();
-if(!S.babies.length)welcome();
+if(!S.babies.length)onboarding();
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
