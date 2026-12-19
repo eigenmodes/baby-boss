@@ -288,6 +288,9 @@ input[type=date]{position:relative}
 .side.on{background:var(--feed);color:var(--on)}
 .side.on em{color:var(--on);opacity:.75}
 .side.rec{box-shadow:inset 0 0 0 3px var(--feed-s)}
+.side.wide{grid-column:1/-1;min-height:84px;grid-auto-flow:column;justify-content:center;gap:14px}
+.side.wide .n{font-size:22px}
+.edsum{margin:-6px 0 16px;padding:10px 14px;border-radius:14px;background:var(--surf2,rgba(0,0,0,.05));font-weight:600;font-size:15px}
 .bigbtn{width:100%;min-height:64px;border-radius:20px;font-size:18px}
 .opts.two{grid-template-columns:1fr 1fr}
 .opts .opt.tall{min-height:120px;font-size:20px}
@@ -475,8 +478,8 @@ function applyTheme(){
 
 /* ---------- render: header ---------- */
 let view='day',dayOff=0,weekOff=0;
-const sideName=s=>s==='B'?'בקבוק':s==='L'?'הנקה שמאל':'הנקה ימין';
-const sideShort=s=>s==='L'?'שמאל':s==='R'?'ימין':'בקבוק';
+const sideName=s=>s==='B'?'בקבוק':s==='D'?'הנקה משני הצדדים':s==='L'?'הנקה שמאל':'הנקה ימין';
+const sideShort=s=>s==='L'?'שמאל':s==='R'?'ימין':s==='D'?'שני הצדדים':'בקבוק';
 const nameTag=b=>`<div class="bname"><span class="dot" style="--c:${bcol(b.id)}"></span><bdi>${esc(b.name)}</bdi></div>`;
 function renderHead(){
   $('setBtn').innerHTML=ic('sliders')+'<span class="sdot" id="sdot"></span>';setSync(syncSt,syncErr);
@@ -495,7 +498,7 @@ function fsess(bid){
   const ss=sessions(E(bid).filter(e=>e.t==='feed')),s=ss[ss.length-1];if(!s)return null;
   const lv=s.items.find(e=>!e.end);
   if(!lv){if(s.items.some(e=>e.done)||Date.now()-s.end>SESSION_GAP||s.items.every(e=>e.side==='B'))return null}
-  const ms={L:0,R:0,B:0};s.items.forEach(e=>{ms[e.side]=(ms[e.side]||0)+(e.end||Date.now())-e.start});
+  const ms={L:0,R:0,D:0,B:0};s.items.forEach(e=>{ms[e.side]=(ms[e.side]||0)+(e.end||Date.now())-e.start});
   const closed=s.items.filter(e=>e.end).reduce((t,e)=>t+e.end-e.start,0);
   return{start:s.start,items:s.items,live:lv,ms,closed,total:closed+(lv?Date.now()-lv.start:0)};
 }
@@ -667,6 +670,7 @@ function feedSheet(){
   sheet('feed',shHead('האכלה')+pickSeg()+`<div class="opts two t-feed">
     <button class="opt tall${rec==='R'?' rec':''}" data-a="side" data-b="${b}" data-v="R">${ic('heart')}<span>ימין</span><small>${rec==='R'?'הצד הבא':'הנקה'}</small></button>
     <button class="opt tall${rec==='L'?' rec':''}" data-a="side" data-b="${b}" data-v="L">${ic('heart')}<span>שמאל</span><small>${rec==='L'?'הצד הבא':'הנקה'}</small></button>
+    <button class="opt wide" data-a="side" data-b="${b}" data-v="D">${ic('heart')}<span>שני הצדדים</span></button>
     <button class="opt wide" data-a="bottle" data-b="${b}">${ic('milk')}<span>בקבוק</span></button></div>
     <button class="btn line wide" data-a="manual" data-t="feed" style="margin-top:16px">${ic('plus','sm')}האכלה שכבר הייתה</button>`);
 }
@@ -674,10 +678,10 @@ function sessionSheet(b){
   repaint=()=>sessionSheet(b);const fs=fsess(b);if(!fs){closeSheet();return}
   const lv=fs.live,one=fs.items.length===1&&lv;
   const sideBtn=sd=>{const on=lv&&lv.side===sd,base=fs.items.filter(e=>e.side===sd&&e.end).reduce((t,e)=>t+e.end-e.start,0);
-    return `<button class="side${on?' on':''}" data-a="side" data-b="${b}" data-v="${sd}">${sd==='R'?'ימין':'שמאל'}<span class="n"${on?' '+tick(base,lv.start):''}>${clock(base+(on?Date.now()-lv.start:0))}</span><em>${on?'נגיעה להשהיה':'נגיעה להתחלה'}</em></button>`};
+    return `<button class="side${on?' on':''}${sd==='D'?' wide':''}" data-a="side" data-b="${b}" data-v="${sd}">${sideShort(sd)}<span class="n"${on?' '+tick(base,lv.start):''}>${clock(base+(on?Date.now()-lv.start:0))}</span><em>${on?'נגיעה להשהיה':'נגיעה להתחלה'}</em></button>`};
   sheet('session',shHead(nmTitle('הנקה',b))+`<div class="bigtm"${lv?' '+tick(fs.closed,lv.start):''}>${clock(fs.total)}</div>
     <p class="center">${lv?'עכשיו '+sideShort(lv.side):'מושהה. בוחרים צד כדי להמשיך'}</p>
-    <div class="sides">${sideBtn('R')}${sideBtn('L')}</div>
+    <div class="sides">${sideBtn('R')}${sideBtn('L')}${sideBtn('D')}</div>
     <button class="btn bigbtn" data-a="feedDone" data-b="${b}">${ic('check','sm')}סיום האכלה</button>
     ${one?`<span class="sub">התחיל בעצם לפני</span><div class="chips">${[5,10,15,20].map(m=>`<button class="chip" data-a="feedBack" data-b="${b}" data-v="${m}">${m} דק׳</button>`).join('')}</div>`:''}
     <button class="btn ghost wide" data-a="feedCancel" data-b="${b}" style="margin-top:12px">ביטול ההאכלה</button>`);
@@ -748,9 +752,9 @@ function logDiaper(bid,k){
   closeSheet();commit((bid==='both'?'לשניהם: ':who(bid))+({wet:'חיתול רטוב',dirty:'חיתול עם קקי',both:'רטוב וקקי'}[k])+' נרשם',before);
 }
 /* ---------- edit ---------- */
-let ed=null,edNew=false;
+let ed=null,edNew=false,edPicked=false;
 function editSheet(e,isNew){
-  ed=Object.assign({},e);edNew=isNew;
+  ed=Object.assign({},e);edNew=isNew;edPicked=!isNew;
   sheet('edit',shHead(isNew?'הוספה ידנית':'עריכה')+`<div id="edF"></div><p class="err" id="edErr" role="alert"></p>
     <div class="brow"><button class="btn" data-a="edSave">שמירה</button>${isNew?'':`<button class="btn danger" data-a="edDel">${ic('trash','sm')}מחיקה</button>`}</div>`);
   edFields();
@@ -760,19 +764,22 @@ function edFields(){
   const e=ed;let h='';
   if(S.babies.length>1)h+=`<div class="field"><span>תינוק</span>${segHtml('edB',e.b,S.babies.map(b=>[b.id,`<span class="dot" style="--c:${bcol(b.id)}"></span><bdi>${esc(b.name)}</bdi>`]))}</div>`;
   if(edNew)h+=`<div class="field"><span>מה</span>${segHtml('edT',e.t,[['feed','האכלה'],['sleep','שינה'],['diaper','חיתול']])}</div>`;
-  if(e.t==='feed')h+=`<div class="field"><span>איך</span>${segHtml('edSide',e.side,[['R','ימין'],['L','שמאל'],['B','בקבוק']])}</div>`;
+  if(e.t==='feed')h+=`<div class="field"><span>איך</span>${segHtml('edSide',e.side,[['R','ימין'],['L','שמאל'],['D','שניהם'],['B','בקבוק']])}</div>`;
   if(e.t==='diaper')h+=`<div class="field"><span>מה היה</span>${segHtml('edK',e.k,[['wet','רטוב'],['dirty','קקי'],['both','שניהם']])}</div>`;
   const agoSet=e.t==='diaper'?[[0,'עכשיו'],[15,'לפני 15 דק׳'],[30,'לפני חצי שעה'],[60,'לפני שעה'],[120,'לפני שעתיים']]:[[10,'לפני 10 דק׳'],[30,'לפני חצי שעה'],[60,'לפני שעה'],[120,'לפני שעתיים'],[180,'לפני 3 שע׳']];
-  h+=`<span class="sub" style="margin-top:0">${e.t==='diaper'?'מתי':'מתי התחיל'}</span><div class="chips chiprow">${agoSet.map(([m,l])=>`<button type="button" class="chip" data-a="edAgo" data-v="${m}">${l}</button>`).join('')}</div>`;
+  h+=`<span class="sub" style="margin-top:0">${e.t==='diaper'?'מתי':'מתי התחיל'}</span><div class="chips chiprow">${agoSet.map(([m,l])=>`<button type="button" class="chip${Math.abs(Math.round((Date.now()-e.start)/MIN)-m)<=1?' on':''}" data-a="edAgo" data-v="${m}">${l}</button>`).join('')}</div>`;
   if(e.t!=='diaper'){const dset=e.t==='sleep'?[[30,'חצי שעה'],[60,'שעה'],[90,'שעה וחצי'],[120,'שעתיים'],[180,'3 שע׳']]:[[5,'5 דק׳'],[10,'10 דק׳'],[15,'15 דק׳'],[20,'20 דק׳'],[30,'30 דק׳']];
     const cur=e.end?Math.round((e.end-e.start)/MIN):null;
-    h+=`<span class="sub" style="margin-top:0">כמה זמן</span><div class="chips chiprow">${dset.map(([m,l])=>`<button type="button" class="chip${cur===m?' on':''}" data-a="edDur" data-v="${m}">${l}</button>`).join('')}<button type="button" class="chip${e.end?'':' on'}" data-a="edDur" data-v="0">עדיין נמשך</button></div>`;}
+    h+=`<span class="sub" style="margin-top:0">כמה זמן</span><div class="chips chiprow">${dset.map(([m,l])=>`<button type="button" class="chip${cur===m?' on':''}" data-a="edDur" data-v="${m}">${l}</button>`).join('')}<button type="button" class="chip${e.end?'':' on'}" data-a="edDur" data-v="0">עדיין נמשך</button></div>`;
+    h+=`<p class="edsum" id="edSum">התחיל ${dtag(e.start)}${e.end?' · נגמר '+hm(e.end)+' · '+dur(e.end-e.start):' · עדיין נמשך'}</p>`;}
+  else h+=`<p class="edsum" id="edSum">בשעה ${dtag(e.start)}</p>`;
   if(e.t==='diaper')h+=`<label class="field"><span>שעה מדויקת</span><input type="datetime-local" id="edS" value="${toInput(e.start)}"></label>`;
   else h+=`<div class="row2"><label class="field"><span>התחלה</span><input type="datetime-local" id="edS" value="${toInput(e.start)}"></label><label class="field"><span>סיום</span><input type="datetime-local" id="edE" value="${e.end?toInput(e.end):''}"></label></div>`;
   if(e.t==='feed'&&e.side==='B')h+=`<label class="field"><span>כמות במ״ל</span><input type="number" inputmode="numeric" id="edMl" min="0" max="500" value="${e.ml||''}"></label>`;
   h+=`<label class="field"><span>הערה</span><input id="edN" value="${esc(e.note||'')}" maxlength="120" autocomplete="off"></label>`;
   $('edF').innerHTML=h;
 }
+const dtag=ts=>(new Date(ts).toDateString()===new Date().toDateString()?'':dm(ts)+' ')+hm(ts);
 function readEd(){
   if($('edS'))ed.start=fromInput($('edS').value)||ed.start;
   if($('edE'))ed.end=fromInput($('edE').value);
@@ -1065,8 +1072,8 @@ document.addEventListener('click',ev=>{
     case 'manual':if(needBaby())break;editSheet(newEvent(t.dataset.t||'feed'),true);break;
     case 'edit':{const e=E1();if(e)editSheet(e,false);break}
     case 'edT':readEd();{const n=newEvent(v);n.id=ed.id;n.b=ed.b;if(v==='diaper')n.start=ed.start;else if(ed.t!=='diaper'){n.start=ed.start;n.end=ed.end}ed=n}edFields();break;
-    case 'edAgo':{readEd();const now=Date.now(),d=ed.end?ed.end-ed.start:null;ed.start=now-(+v)*MIN;if(d!=null)ed.end=Math.min(now,ed.start+d);edFields();break}
-    case 'edDur':{readEd();const now=Date.now(),m=+v;if(!m){ed.end=null}else{ed.end=ed.start+m*MIN;if(ed.end>now){ed.end=now;ed.start=now-m*MIN}}edFields();break}
+    case 'edAgo':{readEd();const now=Date.now(),d=ed.end?ed.end-ed.start:null;ed.start=now-(+v)*MIN;edPicked=true;if(d!=null)ed.end=Math.min(now,ed.start+d);edFields();break}
+    case 'edDur':{readEd();const now=Date.now(),m=+v;if(!m){ed.end=null}else{if(!edPicked&&ed.start+m*MIN>now)ed.start=now-m*MIN;ed.end=Math.min(now,ed.start+m*MIN)}edFields();break}
     case 'edB':readEd();ed.b=v;edFields();break;
     case 'edSide':readEd();ed.side=v;edFields();break;
     case 'edK':readEd();ed.k=v;edFields();break;
@@ -1094,6 +1101,7 @@ document.addEventListener('click',ev=>{
   }
 });
 
+document.addEventListener('change',e=>{if(ed&&(e.target.id==='edS'||e.target.id==='edE')&&$('edF')){if(e.target.id==='edS')edPicked=true;readEd();edFields()}});
 ['input','change'].forEach(t=>document.addEventListener(t,e=>{if(e.target.id==='bd')e.target.parentNode.classList.toggle('blank',!e.target.value)}));
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('#onbBody input')){e.preventDefault();onbSave()}});
 
