@@ -275,6 +275,19 @@ input[type=date]{position:relative}
 .dwrap .dph{position:absolute;inset-inline-start:18px;top:32px;transform:translateY(-50%);color:var(--muted);font-size:17px;pointer-events:none}
 .dwrap:not(.blank) .dph{display:none}
 .dwrap.blank input{color:transparent}
+/* quick time chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 14px;border-radius:14px;background:var(--raised);font:500 15px var(--num);color:var(--ink)}
+.chip.on{background:var(--btn);color:var(--btn-ink)}
+.sub{display:block;font-size:14px;font-weight:600;color:var(--ink2);margin:16px 2px 10px}
+.live .back{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid rgba(22,24,29,.12);font-size:14px}
+.live .back span{width:100%;opacity:.8}
+.live .chip{background:rgba(255,255,255,.55);color:#16181d;min-height:40px}
+:root[data-theme=night] .live .back{border-color:var(--line)}
+:root[data-theme=night] .live .chip{background:var(--raised2);color:var(--ink)}
+.addbig{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;margin-top:10px;border-radius:20px;background:var(--raised);font-weight:600;font-size:16px;color:var(--ink)}
+.addbig:hover{background:var(--raised2)}
+.chiprow{margin:-6px 0 16px}
 /* toast */
 .toast{position:fixed;inset-inline:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:30;max-width:528px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:8px;padding-inline-start:18px;border-radius:18px;background:var(--btn);color:var(--btn-ink);box-shadow:var(--sh-f);font-size:15px;transform:translateY(12px);opacity:0;pointer-events:none;transition:transform .3s var(--ease),opacity .3s var(--ease)}
 .toast.on{transform:none;opacity:1;pointer-events:auto}
@@ -301,6 +314,7 @@ input[type=date]{position:relative}
     <button class="blk t-sleep" data-a="sleep" id="aSleep"></button>
     <button class="blk t-diaper" data-a="diaper" id="aDiaper"></button>
   </div>
+  <button class="addbig" data-a="manual" id="addBig">רישום של משהו שכבר היה</button>
 
   <div class="seg tabs" role="tablist" aria-label="תצוגה">
     <button data-a="view" data-v="day" id="vDay" class="on">היום</button>
@@ -467,11 +481,12 @@ function liveBlock(e,b){
   const multi=many();
   if(e.t==='feed')return `<div class="live t-feed"><span class="lab">${ic(e.side==='B'?'milk':'heart','sm')}${sideName(e.side)}${multi?' · <bdi>'+esc(b.name)+'</bdi>':''}</span>
     <b class="tm" data-clock="${e.start}">${clock(Date.now()-e.start)}</b><span class="meta n">התחלה ${hm(e.start)}</span>
-    <div class="acts"><button class="btn" data-a="feedEnd" data-id="${e.id}">${ic('stop','sm')}סיום</button>${e.side!=='B'?`<button class="btn soft" data-a="feedSwitch" data-id="${e.id}">${ic('swap','sm')}החלפת צד</button>`:''}<button class="btn ghost" data-a="cancel" data-id="${e.id}">ביטול</button></div></div>`;
+    <div class="acts"><button class="btn" data-a="feedEnd" data-id="${e.id}">${ic('stop','sm')}סיום</button>${e.side!=='B'?`<button class="btn soft" data-a="feedSwitch" data-id="${e.id}">${ic('swap','sm')}החלפת צד</button>`:''}<button class="btn ghost" data-a="cancel" data-id="${e.id}">ביטול</button></div>${backChips(e,'ההאכלה התחילה בעצם לפני')}</div>`;
   return `<div class="live t-sleep"><span class="lab">${ic('moon','sm')}בשינה${multi?' · <bdi>'+esc(b.name)+'</bdi>':''}</span>
     <b class="tm" data-clock="${e.start}">${clock(Date.now()-e.start)}</b><span class="meta n">נרדם ב-${hm(e.start)}</span>
-    <div class="acts"><button class="btn" data-a="wake" data-id="${e.id}">${ic('sun','sm')}התעוררות</button><button class="btn ghost" data-a="cancel" data-id="${e.id}">ביטול</button></div></div>`;
+    <div class="acts"><button class="btn" data-a="wake" data-id="${e.id}">${ic('sun','sm')}התעוררות</button><button class="btn ghost" data-a="cancel" data-id="${e.id}">ביטול</button></div>${backChips(e,'נרדם בעצם לפני')}</div>`;
 }
+const backChips=(e,label)=>`<div class="back"><span>${label}</span>${[5,10,15,30].map(m=>`<button class="chip" data-a="backdate" data-id="${e.id}" data-v="${m}">${m} דק׳</button>`).join('')}<button class="chip" data-a="edit" data-id="${e.id}">שעה אחרת</button></div>`;
 function lastOf(b){
   const ev=E(b),ses=sessions(ev.filter(e=>e.t==='feed'));
   return{feed:ses[ses.length-1],diaper:ev.filter(e=>e.t==='diaper').sort((x,y)=>y.start-x.start)[0],
@@ -490,6 +505,7 @@ function renderNow(){
   $('now').innerHTML=h;renderBlocks();
 }
 function renderBlocks(){
+  $('addBig').innerHTML=ic('plus','sm')+'רישום של משהו שכבר היה';
   const c=ctx(),m=c.length>1,b=c[0];
   if(!b){
     $('aFeed').innerHTML=`${ic('milk')}<b>האכלה</b><small>הנקה או בקבוק</small>`;
@@ -626,8 +642,8 @@ function startFeed(bid,side){
   put({id:uid(),b:bid,t:'feed',start:now,side});
   commit(who(bid)+sideName(side)+' התחילה'+(sl?' · השינה הסתיימה':''),before);
 }
-function startSleep(bid){
-  const before=snap(),now=Date.now();
+function startSleep(bid,agoMin=0){
+  const before=snap(),now=Date.now()-agoMin*MIN;
   const f=live('feed',bid);if(f){f.end=now;put(f)}
   put({id:uid(),b:bid,t:'sleep',start:now});
   commit(who(bid)+'לילה טוב, השינה התחילה'+(f?' · ההאכלה הסתיימה':''),before);
@@ -637,7 +653,7 @@ function wake(id){
   e.end=Date.now();put(e);commit('בוקר טוב, ישן '+dur(e.end-e.start),before);
 }
 function logDiaper(bid,k){
-  const before=snap();put({id:uid(),b:bid,t:'diaper',start:Date.now(),k});
+  const before=snap();put({id:uid(),b:bid,t:'diaper',start:Date.now()-diaperAgo*MIN,k});
   commit(who(bid)+({wet:'חיתול רטוב',dirty:'חיתול עם קקי',both:'רטוב וקקי'}[k])+' נרשם',before);
 }
 function feedSheet(){
@@ -649,10 +665,12 @@ function feedSheet(){
       <button class="opt${rec==='L'?' rec':''}" data-a="startFeed" data-b="${b.id}" data-v="L">${ic('heart')}<span>שמאל</span><small>${rec==='L'?'מומלץ הפעם':'הנקה'}</small></button>
       <button class="opt" data-a="startFeed" data-b="${b.id}" data-v="B">${ic('milk')}<span>בקבוק</span><small>מ״ל בסוף</small></button></div></div>`;
   });
-  sheet('feed',h+`<button class="btn line wide" data-a="manual" data-t="feed">${ic('plus','sm')}רישום האכלה שכבר הייתה</button>`);
+  sheet('feed',h+`<p class="note" style="margin:-4px 2px 12px">שכחתם ללחוץ בזמן? מתחילים, ובטיימר בוחרים מתי זה התחיל באמת</p><button class="btn line wide" data-a="manual" data-t="feed">${ic('plus','sm')}רישום האכלה שכבר הייתה</button>`);
 }
+let diaperAgo=0;
 function diaperSheet(){
-  const c=ctx();let h=shHead('חיתול',c.length>1?'אפשר לרשום לשניהם לפני סגירה':'נרשם לשעה הנוכחית');
+  const c=ctx();let h=shHead('חיתול',c.length>1?'אפשר לרשום לשניהם לפני סגירה':'');
+  h+=`<span class="sub" style="margin-top:0">מתי</span><div class="chips chiprow" id="dAgo">${[[0,'עכשיו'],[10,'לפני 10 דק׳'],[30,'לפני חצי שעה'],[60,'לפני שעה']].map(([m,l])=>`<button class="chip${m===diaperAgo?' on':''}" data-a="dAgo" data-v="${m}">${l}</button>`).join('')}</div>`;
   c.forEach(b=>{h+=`<div class="grp">${c.length>1?nameTag(b):''}<div class="opts t-diaper">
     <button class="opt" data-a="logDiaper" data-b="${b.id}" data-v="wet">${ic('drop')}<span>רטוב</span></button>
     <button class="opt" data-a="logDiaper" data-b="${b.id}" data-v="dirty">${ic('blob')}<span>קקי</span></button>
@@ -661,9 +679,10 @@ function diaperSheet(){
 }
 function sleepSheet(){
   const c=ctx();let h=shHead('שינה');
-  c.forEach(b=>{const s=live('sleep',b.id);h+=`<div class="grp">${nameTag(b)}<div class="opts t-sleep" style="grid-template-columns:1fr">
-    ${s?`<button class="opt rec" data-a="wake" data-id="${s.id}">${ic('sun')}<span>התעוררות</span><small>ישן ${ago(s.start)}</small></button>`:`<button class="opt" data-a="startSleep" data-b="${b.id}">${ic('moon')}<span>נרדם עכשיו</span></button>`}</div></div>`});
-  sheet('sleep',h+`<button class="btn line wide" data-a="manual" data-t="sleep">${ic('plus','sm')}רישום שינה שכבר הייתה</button>`);
+  c.forEach(b=>{const s=live('sleep',b.id);h+=`<div class="grp">${c.length>1?nameTag(b):''}<div class="opts t-sleep" style="grid-template-columns:1fr">
+    ${s?`<button class="opt rec" data-a="wake" data-id="${s.id}">${ic('sun')}<span>התעורר עכשיו</span><small>ישן ${ago(s.start)}</small></button>`:`<button class="opt rec" data-a="startSleep" data-b="${b.id}">${ic('moon')}<span>נרדם עכשיו</span><small>מתחיל טיימר</small></button>`}</div>
+    <span class="sub">${s?'התעורר לפני':'נרדם לפני'}</span><div class="chips">${(s?[5,10,15,30,60]:[5,10,20,30,60]).map(m=>`<button class="chip" data-a="${s?'wakeAgo':'sleepAgo'}" data-${s?'id':'b'}="${s?s.id:b.id}" data-v="${m}">${m<60?m+' דק׳':'שעה'}</button>`).join('')}</div></div>`});
+  sheet('sleep',h+`<button class="btn line wide" data-a="manual" data-t="sleep" style="margin-top:4px">${ic('plus','sm')}שינה שכבר נגמרה</button>`);
 }
 let mlFor=null;
 function mlSheet(e){
@@ -689,7 +708,12 @@ function edFields(){
   if(edNew)h+=`<div class="field"><span>מה</span>${segHtml('edT',e.t,[['feed','האכלה'],['sleep','שינה'],['diaper','חיתול']])}</div>`;
   if(e.t==='feed')h+=`<div class="field"><span>איך</span>${segHtml('edSide',e.side,[['R','ימין'],['L','שמאל'],['B','בקבוק']])}</div>`;
   if(e.t==='diaper')h+=`<div class="field"><span>מה היה</span>${segHtml('edK',e.k,[['wet','רטוב'],['dirty','קקי'],['both','שניהם']])}</div>`;
-  if(e.t==='diaper')h+=`<label class="field"><span>שעה</span><input type="datetime-local" id="edS" value="${toInput(e.start)}"></label>`;
+  const agoSet=e.t==='diaper'?[[0,'עכשיו'],[15,'לפני 15 דק׳'],[30,'לפני חצי שעה'],[60,'לפני שעה'],[120,'לפני שעתיים']]:[[10,'לפני 10 דק׳'],[30,'לפני חצי שעה'],[60,'לפני שעה'],[120,'לפני שעתיים'],[180,'לפני 3 שע׳']];
+  h+=`<span class="sub" style="margin-top:0">${e.t==='diaper'?'מתי':'מתי התחיל'}</span><div class="chips chiprow">${agoSet.map(([m,l])=>`<button type="button" class="chip" data-a="edAgo" data-v="${m}">${l}</button>`).join('')}</div>`;
+  if(e.t!=='diaper'){const dset=e.t==='sleep'?[[30,'חצי שעה'],[60,'שעה'],[90,'שעה וחצי'],[120,'שעתיים'],[180,'3 שע׳']]:[[5,'5 דק׳'],[10,'10 דק׳'],[15,'15 דק׳'],[20,'20 דק׳'],[30,'30 דק׳']];
+    const cur=e.end?Math.round((e.end-e.start)/MIN):null;
+    h+=`<span class="sub" style="margin-top:0">כמה זמן</span><div class="chips chiprow">${dset.map(([m,l])=>`<button type="button" class="chip${cur===m?' on':''}" data-a="edDur" data-v="${m}">${l}</button>`).join('')}<button type="button" class="chip${e.end?'':' on'}" data-a="edDur" data-v="0">עדיין נמשך</button></div>`;}
+  if(e.t==='diaper')h+=`<label class="field"><span>שעה מדויקת</span><input type="datetime-local" id="edS" value="${toInput(e.start)}"></label>`;
   else h+=`<div class="row2"><label class="field"><span>התחלה</span><input type="datetime-local" id="edS" value="${toInput(e.start)}"></label><label class="field"><span>סיום</span><input type="datetime-local" id="edE" value="${e.end?toInput(e.end):''}"></label></div>`;
   if(e.t==='feed'&&e.side==='B')h+=`<label class="field"><span>כמות במ״ל</span><input type="number" inputmode="numeric" id="edMl" min="0" max="500" value="${e.ml||''}"></label>`;
   h+=`<label class="field"><span>הערה</span><input id="edN" value="${esc(e.note||'')}" maxlength="120" autocomplete="off"></label>`;
@@ -716,7 +740,7 @@ function edSave(){
   const before=snap();put(e);closeSheet();commit(edNew?'נוסף':'נשמר',before);
 }
 function newEvent(t){
-  const now=Date.now(),bid=S.cur==='all'?S.babies[0].id:S.cur;
+  const now=view==='day'&&dayOff<0?at(day0(Date.now(),dayOff),12):Date.now(),bid=S.cur==='all'?S.babies[0].id:S.cur;
   if(t==='diaper')return{id:uid(),b:bid,t,start:now,k:'wet'};
   if(t==='sleep')return{id:uid(),b:bid,t,start:now-HOUR,end:now};
   return{id:uid(),b:bid,t:'feed',start:now-15*MIN,end:now,side:lastSide(bid)==='L'?'R':'L'};
@@ -845,11 +869,10 @@ document.addEventListener('click',ev=>{
     case 'gotoDay':dayOff=+v;view='day';render();scrollTo({top:$('day').offsetTop-16});break;
     case 'feed':if(!needBaby())feedSheet();break;
     case 'startFeed':closeSheet();startFeed(bid,v);break;
-    case 'sleep':{if(needBaby())break;const c=ctx();if(c.length>1){sleepSheet();break}
-      const s=live('sleep',c[0].id);s?wake(s.id):startSleep(c[0].id);break}
-    case 'startSleep':startSleep(bid);if(sheetKind==='sleep')sleepSheet();break;
-    case 'wake':wake(id);if(sheetKind==='sleep')sleepSheet();break;
-    case 'diaper':if(!needBaby())diaperSheet();break;
+    case 'sleep':if(!needBaby())sleepSheet();break;
+    case 'startSleep':startSleep(bid);if(sheetKind==='sleep'){many()?sleepSheet():closeSheet()}break;
+    case 'wake':wake(id);if(sheetKind==='sleep'){many()?sleepSheet():closeSheet()}break;
+    case 'diaper':if(!needBaby()){diaperAgo=0;diaperSheet()}break;
     case 'logDiaper':logDiaper(bid,v);if(many())t.classList.add('done');else closeSheet();break;
     case 'feedEnd':{const e=E1();if(!e)break;const before=snap();e.end=Date.now();put(e);commit('האכלה של '+dur(e.end-e.start),before);if(e.side==='B')mlSheet(e);break}
     case 'feedSwitch':{const e=E1();if(!e)break;const before=snap(),now=Date.now();e.end=now;put(e);put({id:uid(),b:e.b,t:'feed',start:now,side:e.side==='L'?'R':'L'});commit('עברנו ל'+sideName(e.side==='L'?'R':'L'),before);break}
@@ -859,6 +882,15 @@ document.addEventListener('click',ev=>{
     case 'manual':if(needBaby())break;editSheet(newEvent(t.dataset.t||'feed'),true);break;
     case 'edit':{const e=E1();if(e)editSheet(e,false);break}
     case 'edT':readEd();{const n=newEvent(v);n.id=ed.id;n.b=ed.b;if(v==='diaper')n.start=ed.start;else if(ed.t!=='diaper'){n.start=ed.start;n.end=ed.end}ed=n}edFields();break;
+    case 'edAgo':{readEd();const now=Date.now(),d=ed.end?ed.end-ed.start:null;ed.start=now-(+v)*MIN;if(d!=null)ed.end=Math.min(now,ed.start+d);edFields();break}
+    case 'edDur':{readEd();const now=Date.now(),m=+v;if(!m){ed.end=null}else{ed.end=ed.start+m*MIN;if(ed.end>now){ed.end=now;ed.start=now-m*MIN}}edFields();break}
+    case 'backdate':{const e=E1();if(!e)break;const before=snap(),st=Date.now()-(+v)*MIN;
+      const prev=E(e.b).filter(x=>x.id!==e.id&&x.t===e.t&&x.end&&x.end>st&&x.start<st)[0];
+      e.start=prev?prev.end:st;put(e);commit((e.t==='feed'?'ההאכלה התחילה ב-':'נרדם ב-')+hm(e.start),before);break}
+    case 'sleepAgo':startSleep(bid,+v);if(many())sleepSheet();else closeSheet();break;
+    case 'wakeAgo':{const e=E1();if(!e)break;const end=Date.now()-(+v)*MIN;if(end<=e.start){toast('זה לפני שהוא נרדם');break}
+      const before=snap();e.end=end;put(e);closeSheet();commit('התעורר ב-'+hm(end)+', ישן '+dur(end-e.start),before);break}
+    case 'dAgo':diaperAgo=+v;document.querySelectorAll('#dAgo .chip').forEach(x=>x.classList.toggle('on',x.dataset.v===v));break;
     case 'edB':readEd();ed.b=v;edFields();break;
     case 'edSide':readEd();ed.side=v;edFields();break;
     case 'edK':readEd();ed.k=v;edFields();break;
